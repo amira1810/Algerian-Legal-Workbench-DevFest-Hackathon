@@ -1,26 +1,14 @@
 [
   {
     "id": "q01",
-    "answer": "Le montant des autorisations d'engagement et des crédits de paiement mis à la disposition du Président du Conseil de la Nation varie selon l'année budgétaire : pour 2023, ils étaient respectivement de trois milliards cinq cent millions de dinars (3.500.000.000 DA) et de quatre milliards cent dix millions quatre cent quarante-et-un mille dinars (4.110.441.000 DA) [4], pour 2024, de quatre milliards de dinars (4.000.000.000 DA) et de quatre milliards quatre cent dix millions quatre cent quarante-et-un mille dinars (4.410.441.000 DA) [3], pour 2025, quatre milliards cent millions de dinars (4.100.000.000 DA) pour les deux [1], et pour 2026, de quatre milliards quatre cent quatre-vingt-dix sept millions soixante-dix mille dinars (4.497.070.000 DA) et de quatre milliards cinq cent dix-huit millions cent soixante-dix mille dinars (4.518.170.000 DA) [5].",
-    "refused": false,
-    "citations": [
-      {
-        "text": "Les autorisations d’engagement d’un montant de trois milliards cinq cent millions de dinars (3.500.000.000 DA) et les crédits de paiement d’un montant de quatre milliards cent dix millions quatre cent quarante-et-un mille dinars (4.110.441.000 DA) ouverts, au titre du budget de l’Etat, par la loi de finances pour 2023, mis à la disposition du Président du Conseil de la Nation",
-        "article": "Décret présidentiel n° 23-04, Article 1er"
-      },
-      {
-        "text": "Les autorisations d’engagement d’un montant de quatre milliards de dinars (4.000.000.000 DA) et les crédits de paiement d’un montant de quatre milliards quatre cent dix millions quatre cent quarante-et-un mille dinars (4.410.441.000 DA) ouverts, au titre du budget de l’Etat, par la loi de finances pour 2024, mis à la disposition du Président du Conseil de la Nation",
-        "article": "Décret présidentiel n° 24-50, Article 1er"
-      }
-    ],
-    "passages": [
-      "F2023001-T04-A001-1",
-      "F2024003-T01-A001-1"
-    ]
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
   },
   {
     "id": "q02",
-    "answer": "La fonction de membre de l'autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, sauf pour les activités d'enseignement supérieur et de la recherche scientifique exercées à titre accessoire. Par ailleurs, les membres doivent déposer une déclaration de leur patrimoine auprès de l'autorité compétente.",
+    "answer": "La fonction de membre de l'autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, sauf pour les activités d'enseignement supérieur et de la recherche scientifique exercées à titre accessoire. Par ailleurs, les membres de l'autorité déposent une déclaration de leur patrimoine auprès de l'autorité compétente, conformément à la législation en vigueur.",
     "refused": false,
     "citations": [
       {
@@ -38,7 +26,7 @@
   },
   {
     "id": "q03",
-    "answer": "Le Ksar de Sfissifa se distingue par trois styles architecturaux : l'architecture religieuse (mosquée, école coranique et zaouia), l'architecture civile (maisons, boutiques et place publique), et l'architecture militaire (tours aux entrées principales et dans son périmètre extérieur).",
+    "answer": "Le Ksar de Sfissifa se distingue par trois styles architecturaux : l'architecture religieuse représentée par la mosquée implantée au cœur du Ksar, l'école coranique et la zaouia, l’architecture civile représentée par les maisons, les boutiques et la place publique, et l'architecture militaire représentée par les tours édifiées aux entrées principales du Ksar ainsi que dans son périmètre extérieur.",
     "refused": false,
     "citations": [
       {
@@ -52,15 +40,11 @@
   },
   {
     "id": "q04",
-    "answer": "Le conseil d'administration de l'école est présidé par le ministre chargé de la jeunesse ou son représentant. Au titre des principaux secteurs utilisateurs, il comprend des représentants du ministre chargé de l’intérieur et des collectivités locales, du ministre chargé de la culture et des arts, du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises, du ministre chargé du tourisme et de l’artisanat, ainsi que du ministre chargé des sports.",
+    "answer": "Le conseil d'administration de l'école est présidé par le ministre chargé de la jeunesse ou son représentant. Au titre des principaux secteurs utilisateurs, il comprend un représentant du ministre chargé de l’intérieur et des collectivités locales, un représentant du ministre chargé de la culture et des arts, un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises, un représentant du ministre chargé du tourisme et de l’artisanat et un représentant du ministre chargé des sports.",
     "refused": false,
     "citations": [
       {
-        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant, comprend, au titre des principaux secteurs utilisateurs : — un représentant du ministre chargé de l’intérieur et des collectivités locales ; — un représentant du ministre chargé de la culture et des arts ; — un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises ; — un représentant du ministre chargé du tourisme et de l’artisanat ; — un représentant du ministre chargé des sports ;",
-        "article": "Loi n° 14-05, Art. 6"
-      },
-      {
-        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant",
+        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant, comprend, au titre des principaux secteurs utilisateurs : \n— un représentant du ministre chargé de l’intérieur et des collectivités locales ;\n— un représentant du ministre chargé de la culture et des arts ;\n— un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises ;\n— un représentant du ministre chargé du tourisme et de l’artisanat ;\n— un représentant du ministre chargé des sports",
         "article": "Loi n° 14-05, Art. 6"
       }
     ],
@@ -98,7 +82,7 @@
   },
   {
     "id": "q07",
-    "answer": "L'absence du destinataire de l'acte est constatée par procès-verbal si la durée d'absence est indéterminée ou empêche la notification dans les délais prévus. En l'absence de renseignements utiles, le procureur militaire de la République peut requérir tous agents de la force publique pour effectuer des recherches afin de découvrir l'adresse de l'intéressé.",
+    "answer": "L'absence du destinataire de l'acte est constatée par procès-verbal si la durée d'absence est indéterminée ou telle que la notification ne puisse être faite dans les délais prévus par l'article 213. En cas de défaut de renseignements utiles, le procureur militaire de la République peut requérir tous agents de la force publique de procéder à des recherches en vue de découvrir l'adresse de l'intéressé.",
     "refused": false,
     "citations": [
       {
@@ -139,7 +123,7 @@
   },
   {
     "id": "q09",
-    "answer": "La délégation pour signer les actes au nom du ministre de l'agriculture, du développement rural et de la pêche est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture [1], M. Djamel Touahria, directeur général des forêts [3], et M. Abdellatif Addou, directeur des services vétérinaires [4].",
+    "answer": "La délégation pour signer au nom du ministre est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture, à M. Djamel Touahria, directeur général des forêts, ainsi qu'à M. Abdellatif Addou, directeur des services vétérinaires.",
     "refused": false,
     "citations": [
       {
@@ -163,7 +147,7 @@
   },
   {
     "id": "q10",
-    "answer": "Selon les textes fournis, les délais varient : ils sont de quinze (15) jours suivant les délibérations selon le Décret exécutif n° 22-298 et de quinze (15) jours suivant la réunion selon le Décret exécutif n° 26-132, tandis que le Décret exécutif n° 26-153 prévoit un délai de huit (8) jours suivant les délibérations.",
+    "answer": "Selon le Décret exécutif n° 22-298 et le Décret exécutif n° 26-132, les procès-verbaux sont communiqués ou adressés aux membres du conseil d'administration et à l'autorité de tutelle dans les quinze (15) jours qui suivent les délibérations ou la réunion. Par ailleurs, le Décret exécutif n° 26-153 prévoit que ces procès-verbaux soient transmis dans les huit (8) jours qui suivent les délibérations.",
     "refused": false,
     "citations": [
       {
@@ -187,7 +171,7 @@
   },
   {
     "id": "q11",
-    "answer": "تُصنف التعديلات التي تطرأ على مقرر المصادقة على المستلزمات الطبية إلى ثلاث فئات: تعديل صغير تكون آثاره على جودة أو سلامة أو فعالية أو أداء المستلزم الطبي ضئيلة أو معدومة، وتعديل كبير يكون له آثار معتبرة على جودة المستلزم الطبي وأمنه وفعاليته وأدائه، وتعديل معتدل يكون له أثر فعلي على جودة المستلزم الطبي وأمنه وفعاليته وأدائه.",
+    "answer": "تُصنف التعديلات التي تطرأ على مقرر المصادقة على المستلزمات الطبية إلى ثلاث فئات: تعديل صغير وهو كل تعديل تكون آثاره على جودة أو سلامة أو فعالية أو أداء المستلزم الطبي المعني ضئيلة أو معدومة، وتعديل كبير وهو كل تعديل من شأنه أن يكون له آثار معتبرة على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه، وتعديل معتدل وهو كل تعديل من شأنه أن يكون له أثر فعلي على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه.",
     "refused": false,
     "citations": [
       {
@@ -209,7 +193,7 @@
   },
   {
     "id": "q12",
-    "answer": "الوزراء الموقعون على القرار هم وزير التجارة وترقية الصادرات الطيب زيتوني، ووزير الصناعة والإنتاج الصيدلاني علي عون، ووزير المالية لعزيز فايد.",
+    "answer": "الوزراء الموقعون هم الطيب زيتوني وزير التجارة وترقية الصادرات، وعلي عون وزير الصناعة والإنتاج الصيدلاني، ولعزيز فايد وزير المالية.",
     "refused": false,
     "citations": [
       {
@@ -235,7 +219,7 @@
   },
   {
     "id": "q14",
-    "answer": "يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية عند اقتناء الكتب الالتزام بما يلي: اقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها الجهة صاحبة الطلب، واقتناؤها من المكتبات الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة، بالإضافة إلى اقتناء الكتب بسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من هذا السعر.",
+    "answer": "يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية عند اقتناء الكتب الالتزام باقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها، ولدى المكتبات الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة، وبسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من السعر الموحد للكتاب.",
     "refused": false,
     "citations": [
       {
@@ -257,7 +241,7 @@
   },
   {
     "id": "q15",
-    "answer": "تستثنى من واجب الحصول على رخصة لممارسة نشاطات إنتاج وتوزيع واستغلال الأفلام في قاعات ومركبات قاعات السينما وفي فضاءات العرض العمومية، الهيئات والمؤسسات العمومية التي تخول لها قوانينها الأساسية ممارسة النشاطات المتعلقة بالصناعة السينماتوغرافية.",
+    "answer": "تستثنى من واجب الحصول على رخصة لممارسة نشاطات إنتاج وتوزيع واستغلال الأفلام في قاعات ومركبات قاعات السينما وفي فضاءات العرض العمومية الهيئات والمؤسسات العمومية التي تخول لها قوانينها الأساسية ممارسة النشاطات المتعلقة بالصناعة السينماتوغرافية.",
     "refused": false,
     "citations": [
       {
@@ -271,23 +255,89 @@
   },
   {
     "id": "q16",
-    "answer": "",
-    "refused": true,
-    "citations": [],
-    "passages": []
-  },
-  {
-    "id": "q17",
-    "answer": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل من مدير الصيد البحري وتربية المائيات لولاية تيبازة، ومدير النقل لولاية تيبازة، بالإضافة إلى أعضاء آخرين.",
+    "answer": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص معايير الانتقاء والتنقيط حسب الأولوية الآتية: ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به (من 0 إلى 31 نقطة)، وتتكون هذه الملاءمة من تطابق تخصص الشهادة مع متطلبات الرتبة (من 0 إلى 6 نقاط) ومسار الدراسة أو التكوين (من 0 إلى 7 نقاط).",
     "refused": false,
     "citations": [
       {
-        "text": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل من : – مدير الصيد البحري وتربية المائيات لولاية تيبازة، – مدير النقل لولاية تيبازة",
+        "text": "1-1-تطابق تخصص الشهادة مع متطلبات الرتبة )من 0 إلى 6نقاط( :",
+        "article": "Arrêté, المادة 6"
+      },
+      {
+        "text": "1-2-مسار الدراسة أو التكوين )من 0 إلى 7نقاط( :",
+        "article": "Arrêté, المادة 6"
+      }
+    ],
+    "passages": [
+      "A2021081-T33-A006-1"
+    ]
+  },
+  {
+    "id": "q17",
+    "answer": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل من مدير الصيد البحري وتربية المائيات لولاية تيبازة، ومدير النقل لولاية تيبازة، ومدير الصناعة لولاية تيبازة، ورئيس المحطة البحرية الرئيسية لشرشال (ولاية تيبازة)، ورئيس المحطة البحرية لبوسماعيل (ولاية تيبازة)، ومدير وحدة تيبازة لشركة تسيير موانئ الصيد البحري، ومدير غرفة الصيد البحري وتربية المائيات لولاية تيبازة، ورئيس غرفة الصيد البحري وتربية المائيات لولاية تيبازة.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل\nمن :\n– مدير الصيد البحري وتربية المائيات لولاية تيبازة،\n– مدير النقل لولاية تيبازة،\n– مدير الصناعة لولاية تيبازة،\n– رئيس المحطة البحرية الرئيسية لشرشال )ولاية\nتيبازة(،\n– رئيس المحطة البحرية لبوسماعيل )ولاية تيبازة(،\n– مدير وحدة تيبازة لشركة تسيير موانئ الصيد البحري،\n– مدير غرفة الصيد البحري وتربية المائيات لولاية\nتيبازة،\n– رئيس غرفة الصيد البحري وتربية المائيات لولاية\nتيبازة.",
         "article": "Arrêté interministériel, المادة 8"
       }
     ],
     "passages": [
       "A2023061-T42-A008-1"
+    ]
+  },
+  {
+    "id": "q18",
+    "answer": "يمارس التأمين التكافلي من طرف شركة التأمين المؤسسة إما من خلال شركة تأمين تمارس، حصريا، عمليات التأمين التكافلي، أو من خلال تنظيم داخلي يسمى ''نافذة'' لدى شركة تأمين تمارس عمليات التأمين التقليدي. وفي حالة النافذة، يجب على هذه الشركة أن تفصل، من الناحية الفنية والمحاسبية والمالية، عمليات التأمين التكافلي عن العمليات المتعلقة بالتأمين التقليدي.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "من خلال شركة تأمين تمارس، حصريا، عمليات التأمين التكافلي،",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      },
+      {
+        "text": "من خلال تنظيم داخلي يسمى ''نافذة'' لدى شركة تأمين تمارس عمليات التأمين التقليدي.",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      },
+      {
+        "text": "وفي هذه الحالة، يجب على هذه الشركة أن تفصل، من الناحية الفنية والمحاسبية والمالية، عمليات التأمين التكافلي عن العمليات المتعلقة بالتأمين التقليدي.",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2021014-T09-A004-1"
+    ]
+  },
+  {
+    "id": "q19",
+    "answer": "يتم إرسال الاستمارة إلى هيئة الخدمة الوطنية للارتباط في أجل لا يتعدى واحد وعشرين (12) يوما ابتداء من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، وفي أجل لا يتعدى خمسة وأربعين (54) يوما ابتداء من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم بالخارج.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "في أجل : خيرات نم ءادتبا اموي ( 12 ) نيرشعو ادحاو ىدعتي لا – التصريح، بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، خيرات نم ءادتبا اموي ( 54 ) ينعبرأو ةسمخ ىدعتي لا – التصريح، بالنسبة لعسكري الاحتياط المقيم بالخارج.",
+        "article": "Décret exécutif n° 25-307, المادة 7"
+      }
+    ],
+    "passages": [
+      "A2025078-T05-A007-1"
+    ]
+  },
+  {
+    "id": "q20",
+    "answer": "تتكون الحاضنة من فرعين هما فرع هندسة إدارة الأعمال، الذي يكلف باستقبال ومرافقة أي مشروع ابتكاري ذي صلة مباشرة بالبحث، ومساعدة صاحب المشروع على تحقيق فكرته، وانتقاء وإثبات إمكانية تطبيق فكرة المشروع في المدى البعيد، وتقديم الدعم لأصحاب المشاريع في مجال التكوين والاستشارة والتمويل مع مرافقتهم إلى غاية إنشاء المؤسسة، ومتابعة تطور المؤسسات المنشأة من طرف الحاضنة. أما فرع صيانة وأمن التجهيزات العلمية، فيكلف بصيانة التجهيزات العلمية الموضوعة تحت تصرف الحاضنة، وضمان أمن الموقع والتجهيزات العلمية.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تتكون الحاضنة من فرعين اثنين (2) : * فرع هندسة إدارة الأعمال، ويكلف بما يأتي : – استقبال ومرافقة أي مشروع ابتكاري ذي صلة مباشرة بالبحث، – مساعدة صاحب المشروع على تحقيق فكرته، – انتقاء وإثبات إمكانية تطبيق فكرة المشروع في المدى البعيد، – تقديم الدعم لأصحاب المشاريع في مجال التكوين والاستشارة والتمويل مع مرافقتهم إلى غاية إنشاء المؤسسة، – متابعة تطور المؤسسات المنشأة من طرف الحاضنة.",
+        "article": "Arrêté interministériel, المادة 3"
+      },
+      {
+        "text": "* فرع صيانة وأمن التجهيزات العلمية، ويكلف بما يأتي : – صيانة التجهيزات العلمية الموضوعة تحت تصرف الحاضنة، – ضمان أمن الموقع والتجهيزات العلمية.",
+        "article": "Arrêté interministériel, المادة 3"
+      }
+    ],
+    "passages": [
+      "A2024036-T35-A003-1",
+      "A2026044-T12-A003-1"
     ]
   }
 ]

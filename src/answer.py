@@ -22,10 +22,25 @@ SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PAS
 3. Chaque phrase doit etre appuyee par une citation copiee MOT POUR MOT depuis un passage.
 4. N invente jamais un numero d article, une date ou un chiffre.
 5. Une a trois phrases maximum.
+6. Si les passages ne repondent pas a la question, ne dis pas "les textes ne precisent pas" : mets "refused": true.
+7. Pas de renvois du type [1] ou [3] dans "answer". Pour une question en arabe, aucune phrase en francais dans "answer".
 Sortie : un seul objet JSON, sans texte autour, sans balises Markdown, de la forme :
 {"answer": "...", "refused": false, "citations": [{"text": "copie exacte", "article": "libelle de l article"}], "passages": ["passage_id"]}"""
 
 ARABIC = re.compile(r"[\u0600-\u06FF]")
+REFS = re.compile(r"\s*\[\d+(?:\s*[,-]\s*\d+)*\]")   # « [4] », « [1, 3] »
+# réponse qui dit « ce n'est pas dans les textes » : c'est un refus, même avec une citation
+NO_INFO = re.compile(
+    r"ne (?:pr[ée]cisent|mentionnent|contiennent|comportent|indiquent|permettent) pas"
+    r"|ne (?:pr[ée]cise|mentionne|contient|comporte|indique) pas"
+    r"|n['’]est pas (?:mentionn|pr[ée]cis|indiqu)|ne figure pas|aucune information"
+    r"|لم (?:تذكر|يذكر|تحدد|يحدد|تتضمن|يتضمن|تنص|ينص|يرد|ترد)"
+    r"|لا (?:تتضمن|يتضمن|تذكر|يذكر|تحدد|تنص|توجد|يوجد)|غير (?:مذكور|محدد)", re.I)
+
+
+def says_no_info(ans):
+    """True si la réponse commence par dire que l'info n'est pas dans les passages."""
+    return bool(NO_INFO.search(ans.split(".")[0][:160]))
 
 
 def vide():
@@ -74,8 +89,8 @@ def answer(question, passages):
         if p["passage_id"] not in ids:
             ids.append(p["passage_id"])
 
-    ans = str(data.get("answer") or "").strip()
-    if not citations or not ans:
+    ans = REFS.sub("", str(data.get("answer") or "")).strip()
+    if not citations or not ans or says_no_info(ans):
         return vide()
     return {"answer": ans, "refused": False, "citations": citations, "passages": ids}
 
