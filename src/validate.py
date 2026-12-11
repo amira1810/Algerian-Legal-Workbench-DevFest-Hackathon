@@ -31,7 +31,7 @@ DEFAULT_DB = os.path.join(_ROOT, "data", "jo.db")
 
 def lang_of(text: str) -> str:
     """Arabic script anywhere -> 'AR', else 'FR'."""
-    return "AR" if any("" <= ch <= "ۿ" for ch in (text or "")) else "FR"
+    return "AR" if any("\u0600" <= ch <= "\u06ff" for ch in (text or "")) else "FR"
 
 
 def entry_lang(entry: dict) -> str:

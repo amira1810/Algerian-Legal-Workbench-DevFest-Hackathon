@@ -8,7 +8,7 @@
   },
   {
     "id": "q02",
-    "answer": "La fonction de membre de l'autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, sauf pour les activités d'enseignement supérieur et de la recherche scientifique exercées à titre accessoire. Par ailleurs, les membres de l'autorité déposent une déclaration de leur patrimoine auprès de l'autorité compétente, conformément à la législation en vigueur.",
+    "answer": "La fonction de membre de l’autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, sauf les activités d’enseignement supérieur et de la recherche scientifique exercées à titre accessoire. Par ailleurs, les membres de l’autorité déposent une déclaration de leur patrimoine auprès de l’autorité compétente.",
     "refused": false,
     "citations": [
       {
@@ -44,7 +44,7 @@
     "refused": false,
     "citations": [
       {
-        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant, comprend, au titre des principaux secteurs utilisateurs : \n— un représentant du ministre chargé de l’intérieur et des collectivités locales ;\n— un représentant du ministre chargé de la culture et des arts ;\n— un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises ;\n— un représentant du ministre chargé du tourisme et de l’artisanat ;\n— un représentant du ministre chargé des sports",
+        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant, comprend, au titre des principaux secteurs utilisateurs : \n— un représentant du ministre chargé de l’intérieur et des collectivités locales ;\n— un représentant du ministre chargé de la culture et des arts ;\n— un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises ;\n— un représentant du ministre chargé du tourisme et de l’artisanat ;\n— un représentant du ministre chargé des sports ;",
         "article": "Loi n° 14-05, Art. 6"
       }
     ],
@@ -82,7 +82,7 @@
   },
   {
     "id": "q07",
-    "answer": "L'absence du destinataire de l'acte est constatée par procès-verbal si la durée d'absence est indéterminée ou telle que la notification ne puisse être faite dans les délais prévus par l'article 213. En cas de défaut de renseignements utiles, le procureur militaire de la République peut requérir tous agents de la force publique de procéder à des recherches en vue de découvrir l'adresse de l'intéressé.",
+    "answer": "L'absence du destinataire de l'acte est constatée par procès-verbal si la durée d'absence est indéterminée ou telle que la notification ne puisse être faite dans les délais prévus. En cas de défaut de renseignements utiles, le procureur militaire de la République peut requérir tous agents de la force publique pour procéder à des recherches afin de découvrir l'adresse de l'intéressé.",
     "refused": false,
     "citations": [
       {
@@ -100,7 +100,7 @@
   },
   {
     "id": "q08",
-    "answer": "L'article 28 prévoit l'acheminement gratuit des appels d'urgence et la fourniture gratuite de l'information de localisation de l'appelant, ainsi que des plans d'urgence et des mesures d'urgence de rétablissement des services.",
+    "answer": "L'article 28 prévoit l'acheminement gratuit des appels d'urgence et la fourniture gratuite de l’information de localisation de l’appelant, ainsi que des plans d'urgence et des mesures d'urgence de rétablissement des services.",
     "refused": false,
     "citations": [
       {
@@ -123,7 +123,7 @@
   },
   {
     "id": "q09",
-    "answer": "La délégation pour signer au nom du ministre est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture, à M. Djamel Touahria, directeur général des forêts, ainsi qu'à M. Abdellatif Addou, directeur des services vétérinaires.",
+    "answer": "La délégation pour signer les actes au nom du ministre de l'agriculture, du développement rural et de la pêche est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture, à M. Djamel Touahria, directeur général des forêts, ainsi qu'à M. Abdellatif Addou, directeur des services vétérinaires.",
     "refused": false,
     "citations": [
       {
@@ -147,7 +147,7 @@
   },
   {
     "id": "q10",
-    "answer": "Selon le Décret exécutif n° 22-298 et le Décret exécutif n° 26-132, les procès-verbaux sont communiqués ou adressés aux membres du conseil d'administration et à l'autorité de tutelle dans les quinze (15) jours qui suivent les délibérations ou la réunion. Par ailleurs, le Décret exécutif n° 26-153 prévoit que ces procès-verbaux soient transmis dans les huit (8) jours qui suivent les délibérations.",
+    "answer": "Selon le Décret exécutif n° 22-298, les procès-verbaux sont communiqués à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les quinze (15) jours qui suivent les délibérations. Le Décret exécutif n° 26-153 prévoit que les procès-verbaux sont transmis à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les huit (8) jours qui suivent les délibérations. Enfin, le Décret exécutif n° 26-132 dispose que les procès-verbaux des réunions sont adressés à l'autorité de tutelle et à chaque membre du conseil d’administration, dans les quinze (15) jours qui suivent la réunion.",
     "refused": false,
     "citations": [
       {
@@ -155,18 +155,18 @@
         "article": "Décret exécutif n° 22-298, Art. 11"
       },
       {
-        "text": "Les procès-verbaux des réunions sont adressés à l'autorité de tutelle et à chaque membre du conseil d’administration, dans les quinze (15) jours qui suivent la réunion.",
-        "article": "Décret exécutif n° 26-132, Art. 14"
-      },
-      {
         "text": "Les procès-verbaux sont transmis à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les huit (8) jours qui suivent les délibérations.",
         "article": "Décret exécutif n° 26-153, Art. 10"
+      },
+      {
+        "text": "Les procès-verbaux des réunions sont adressés à l'autorité de tutelle et à chaque membre du conseil d’administration, dans les quinze (15) jours qui suivent la réunion.",
+        "article": "Décret exécutif n° 26-132, Art. 14"
       }
     ],
     "passages": [
       "F2022060-T02-A011-1",
-      "F2026027-T01-A014-1",
-      "F2026031-T03-A010-1"
+      "F2026031-T03-A010-1",
+      "F2026027-T01-A014-1"
     ]
   },
   {
@@ -193,7 +193,7 @@
   },
   {
     "id": "q12",
-    "answer": "الوزراء الموقعون هم الطيب زيتوني وزير التجارة وترقية الصادرات، وعلي عون وزير الصناعة والإنتاج الصيدلاني، ولعزيز فايد وزير المالية.",
+    "answer": "الوزراء الموقعون هم وزير التجارة وترقية الصادرات الطيب زيتوني، ووزير الصناعة والإنتاج الصيدلاني علي عون، ووزير المالية لعزيز فايد.",
     "refused": false,
     "citations": [
       {
@@ -212,14 +212,21 @@
   },
   {
     "id": "q13",
-    "answer": "",
-    "refused": true,
-    "citations": [],
-    "passages": []
+    "answer": "تتكون أقسام البحث الخمسة من: قسم المواد المتقدمة والأسطح، وقسم التصميم والتصنيع والإنتاج الميكانيكي، وقسم البيوميكانيك والأنظمة الحية، وقسم الموائع والانتقالات الحرارية، وقسم تطوير صناعة السيارات والمركبات الحديثة.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تتكون أقسام البحث، وعددها خمسة )5 (، من :\n– قسم المواد المتقدمة والأسطح،\n– قسم التصميم والتصنيع والإنتاج الميكانيكي،\n– قسم البيوميكانيك والأنظمة الحية،\n– قسم الموائع والانتقالات الحرارية،\n– قسم تطوير صناعة السيارات والمركبات الحديثة.",
+        "article": "Arrêté interministériel, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2026025-T25-A004-1"
+    ]
   },
   {
     "id": "q14",
-    "answer": "يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية عند اقتناء الكتب الالتزام باقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها، ولدى المكتبات الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة، وبسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من السعر الموحد للكتاب.",
+    "answer": "يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية عند اقتناء الكتب الالتزام باقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها الهيئة أو المؤسسة العمومية أو الجماعة المحلية صاحبة الطلب، واقتناؤها لدى مكتبات بيع الكتب الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة، وكذا اقتناء الكتب بسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من السعر الموحد للكتاب.",
     "refused": false,
     "citations": [
       {
@@ -255,20 +262,20 @@
   },
   {
     "id": "q16",
-    "answer": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص معايير الانتقاء والتنقيط حسب الأولوية الآتية: ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به (من 0 إلى 31 نقطة)، وتتكون هذه الملاءمة من تطابق تخصص الشهادة مع متطلبات الرتبة (من 0 إلى 6 نقاط) ومسار الدراسة أو التكوين (من 0 إلى 7 نقاط).",
+    "answer": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص معايير الانتقاء والتنقيط حسب الأولوية الآتية: ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به (من 0 إلى 31 نقطة)، والتي تتكون من تطابق تخصص الشهادة مع متطلبات الرتبة (من 0 إلى 6 نقاط) ومسار الدراسة أو التكوين (من 0 إلى 7 نقاط).",
     "refused": false,
     "citations": [
       {
-        "text": "1-1-تطابق تخصص الشهادة مع متطلبات الرتبة )من 0 إلى 6نقاط( :",
+        "text": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص، معايير الانتقاء وكذا التنقيط المخصص لكل واحد منها، حسب الأولوية الآتية : 1. ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به )من 0 إلى 31 نقطة( : 1.1– تطابق تخصص المؤهل أو الشهادة مع متطلبات الرتبة )من 0 إلى 6 نقاط( :",
         "article": "Arrêté, المادة 6"
       },
       {
-        "text": "1-2-مسار الدراسة أو التكوين )من 0 إلى 7نقاط( :",
+        "text": "1.2– مسار الدراسة أو التكوين )من 0 إلى 7 نقاط( :",
         "article": "Arrêté, المادة 6"
       }
     ],
     "passages": [
-      "A2021081-T33-A006-1"
+      "A2021057-T22-A006-1"
     ]
   },
   {
@@ -309,7 +316,7 @@
   },
   {
     "id": "q19",
-    "answer": "يتم إرسال الاستمارة إلى هيئة الخدمة الوطنية للارتباط في أجل لا يتعدى واحد وعشرين (12) يوما ابتداء من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، وفي أجل لا يتعدى خمسة وأربعين (54) يوما ابتداء من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم بالخارج.",
+    "answer": "يتم إرسال الاستمارة إلى هيئة الخدمة الوطنية للارتباط في أجل لا يتعدى اثني عشر ( 12 ) يوما من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، وفي أجل لا يتعدى خمسة وأربعين ( 45 ) يوما من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم بالخارج.",
     "refused": false,
     "citations": [
       {
