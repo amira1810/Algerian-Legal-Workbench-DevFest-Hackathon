@@ -5,3 +5,4 @@ __pycache__/
 answers_demo.json
 fixtures/
 answers*.json
+/draft_demo.json
