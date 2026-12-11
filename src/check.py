@@ -78,6 +78,10 @@ def _df(con, tok):
 def _split_clauses(document):
     """Découpe sur lignes vides et marqueurs « Article N » / « المادة ». Cap 12 / 8000 chars."""
     text = (document or "")[:MAX_CHARS]
+    # On ignore le titre / préambule : tout ce qui précède le premier marqueur d'article.
+    m = re.search(r"(?m)^\s*(?:Article\s+\d+|المادة\s+\d+)\b", text)
+    if m:
+        text = text[m.start():]
     clauses = []
     for block in re.split(r"\n\s*\n", text):
         for part in re.split(r"(?m)^\s*(?:Article\s+\d+|المادة\s+\d+)\b", block):

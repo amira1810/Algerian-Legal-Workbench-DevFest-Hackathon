@@ -30,24 +30,45 @@ from scraping.parse import norm  # noqa: E402
 DEFAULT_DB = os.path.join(_ROOT, "data", "jo.db")
 
 
+# Variantes d'apostrophe / guillemet à unifier avant toute comparaison.
+_QUOTE_MAP = str.maketrans({
+    "’": "'", "‘": "'", "ʼ": "'", "´": "'", "`": "'",
+    "“": '"', "”": '"',
+})
+
+
+def norm_quotes(text) -> str:
+    """Unifie les variantes d'apostrophe/guillemet (’ ‘ ʼ ´ ` -> ', “ ” -> ")."""
+    return str(text).translate(_QUOTE_MAP)
+
+
 def norm_nows(text, lang="AR") -> str:
-    """norm() puis suppression de TOUS les blancs (espace, tab, \n, ... NBSP)."""
-    return re.sub(r"\s+", "", norm(text, lang))
+    """Guillemets unifiés, norm(), puis suppression de TOUS les blancs."""
+    return re.sub(r"\s+", "", norm(norm_quotes(text), lang))
 
 
 def citation_matches(text, passage_norm, lang="AR") -> bool:
-    """True si la citation (blancs ignorés) est une sous-chaîne de passage.norm."""
+    """True si la citation (blancs + guillemets unifiés) est une sous-chaîne de passage.norm."""
     n = norm_nows(text, lang)
     return bool(n) and n in norm_nows(passage_norm, lang)
 
 
-# Même suppression côté SQL sur passage.norm : espace, \t, \n, \r, \f, \v et
-# NBSP char(160) que l'extraction PDF insère.
-_NORM_NOWS_SQL = (
-    "replace(replace(replace(replace(replace(replace(replace("
-    "norm, char(32), ''), char(9), ''), char(10), ''), char(13), ''), "
-    "char(12), ''), char(11), ''), char(160), '')"
-)
+# Même traitement côté SQL sur passage.norm : suppression des blancs (espace, \t,
+# \n, \r, \f, \v, NBSP char(160)) ET unification des apostrophes/guillemets.
+def _build_norm_nows_sql():
+    expr = "norm"
+    for a, b in (("char(32)", "''"), ("char(9)", "''"), ("char(10)", "''"),
+                 ("char(13)", "''"), ("char(12)", "''"), ("char(11)", "''"),
+                 ("char(160)", "''"),
+                 ("char(8217)", "char(39)"), ("char(8216)", "char(39)"),
+                 ("char(700)", "char(39)"), ("char(180)", "char(39)"),
+                 ("char(96)", "char(39)"),
+                 ("char(8220)", "char(34)"), ("char(8221)", "char(34)")):
+        expr = f"replace({expr}, {a}, {b})"
+    return expr
+
+
+_NORM_NOWS_SQL = _build_norm_nows_sql()
 
 
 def lang_of(text: str) -> str:
