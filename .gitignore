@@ -1,2 +1,6 @@
 
 /data/
+.env
+__pycache__/
+answers_demo.json
+fixtures/

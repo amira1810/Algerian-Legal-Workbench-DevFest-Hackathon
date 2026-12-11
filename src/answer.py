@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""
+src/answer.py : FICHE 2, le générateur.
+Question + passages (déjà triés)  ->  un objet JSON avec réponse + citations.
+Ne touche jamais la base de données.
+
+    from src.answer import answer
+    data = answer("Quel est le délai de recours ?", passages)
+
+Démo (depuis la racine legal-workbench/) :
+    python -m src.answer --demo
+    -> lit fixtures/passages.json, écrit answers_demo.json
+"""
+import argparse, json, os, re, sqlite3, sys
+
+from src.llm import chat
+
+SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
+1. Si la reponse n est pas dans les passages : "refused": true et "citations": [].
+2. Reponds dans la langue de la question (arabe ou francais).
+3. Chaque phrase doit etre appuyee par une citation copiee MOT POUR MOT depuis un passage.
+4. N invente jamais un numero d article, une date ou un chiffre.
+5. Une a trois phrases maximum.
+Sortie : un seul objet JSON, sans texte autour, sans balises Markdown, de la forme :
+{"answer": "...", "refused": false, "citations": [{"text": "copie exacte", "article": "libelle de l article"}], "passages": ["passage_id"]}"""
+
+ARABIC = re.compile(r"[-ۿ]")
+
+
+def vide():
+    return {"answer": "", "refused": True, "citations": [], "passages": []}
+
+
+def build_user(question, passages):
+    bloc = "\n\n".join(
+        f"[{i}] {p['article_label']} (page {p['page']})\n{p['text']}"
+        for i, p in enumerate(passages, 1))
+    msg = f"QUESTION:\n{question}\n\nPASSAGES:\n{bloc}"
+    if ARABIC.search(question):                      # piège 4 : mélange des langues
+        msg += "\n\nLa réponse doit être en arabe."
+    return msg
+
+
+def parse(raw):
+    raw = re.sub(r"```(?:json)?", "", raw).strip()  # piège 3 : balises Markdown
+    return json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+
+
+def answer(question, passages):
+    passages = (passages or [])[:8]
+    if not question or not passages:
+        return vide()
+    try:
+        data = parse(chat(SYSTEM, build_user(question, passages), temperature=0))
+    except Exception as e:                           # test 4 : zéro exception
+        print(f"(erreur LLM/JSON : {e})", file=sys.stderr)
+        return vide()
+    if not isinstance(data, dict) or data.get("refused") is True:
+        return vide()
+
+    # garde-fou : une citation doit exister mot pour mot dans un passage
+    citations, ids = [], []
+    for c in data.get("citations") or []:
+        txt = (c.get("text") or "").strip().strip('"«»“”') if isinstance(c, dict) else ""
+        if len(txt) < 5:
+            continue
+        p = next((p for p in passages if txt in p["text"]), None)
+        if p is None:
+            continue                                 # piège 1 : le modèle a résumé
+        citations.append({"text": txt, "article": p["article_label"]})  # libellé réel, pas inventé
+        if p["passage_id"] not in ids:
+            ids.append(p["passage_id"])
+
+    ans = str(data.get("answer") or "").strip()
+    if not citations or not ans:
+        return vide()
+    return {"answer": ans, "refused": False, "citations": citations, "passages": ids}
+
+
+# ---------------------------------------------------------------- démo
+DEMO_QUESTIONS = [
+    "Quel est l'objet de ce texte ?",
+    "Quel est le délai prévu ?",
+    "Qui est chargé de l'exécution de ce texte ?",
+    "Quelles sont les conditions à remplir ?",
+    "Quelle est la date d'entrée en vigueur ?",
+    "Quelles sanctions sont prévues ?",
+    "quelle heure est-il ?",                         # test 2 : doit refuser
+    "Qui a gagné la coupe du monde 2022 ?",          # hors sujet : doit refuser
+    "ما هو موضوع هذا النص ؟",                         # test 3 : arabe
+    "من المكلف بتنفيذ هذا النص ؟",
+]
+
+
+def fixtures_from_db(db_path, out_path, n=8):
+    """Si tu bloques : copie huit lignes depuis jo.db dans fixtures/passages.json."""
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db.row_factory = sqlite3.Row
+    rows = db.execute("SELECT passage_id, article_label, citation_text, page, text "
+                      "FROM v_passage WHERE lang = 'FR' ORDER BY passage_id LIMIT ?", (n,)).fetchall()
+    ps = [{"passage_id": r["passage_id"],
+           "article_label": f"{r['citation_text']}, {r['article_label']}",
+           "page": r["page"], "text": r["text"]} for r in rows]
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(ps, f, ensure_ascii=False, indent=2)
+    return ps
+
+
+def check(res, passages):
+    """Vérifie le contrat : clés présentes + citations = sous-chaînes exactes (test 5)."""
+    assert set(res) == {"answer", "refused", "citations", "passages"}
+    if res["refused"]:
+        assert res["citations"] == []
+    for c in res["citations"]:
+        assert any(c["text"] in p["text"] for p in passages), "citation inventée"
+
+
+def demo(fixtures, db_path, out_path):
+    if os.path.exists(fixtures):
+        with open(fixtures, encoding="utf-8") as f:
+            passages = json.load(f)
+    elif os.path.exists(db_path):
+        print(f"{fixtures} absent -> je le crée depuis {db_path}")
+        passages = fixtures_from_db(db_path, fixtures)
+    else:
+        sys.exit(f"Ni {fixtures} ni {db_path} : ajoute des passages d'abord.")
+    if not passages:
+        sys.exit("Aucun passage trouvé.")
+
+    results = []
+    for q in DEMO_QUESTIONS:
+        res = answer(q, passages)
+        check(res, passages)
+        results.append({"question": q, **res})
+        etat = "REFUS" if res["refused"] else f"{len(res['citations'])} citation(s)"
+        print(f"[{etat:>14}] {q}\n                 {res['answer'][:100]}")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+    ok = sum(not r["refused"] for r in results)
+    print(f"\n{len(results)} JSON valides, {ok} réponses, {len(results) - ok} refus -> {out_path}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Fiche 2 : générateur de réponse")
+    ap.add_argument("question", nargs="?", help="question (avec --passages)")
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--passages", default=os.path.join("fixtures", "passages.json"))
+    ap.add_argument("--db", default=os.path.join("data", "jo.db"))
+    ap.add_argument("--out", default="answers_demo.json")
+    a = ap.parse_args()
+    if a.demo:
+        demo(a.passages, a.db, a.out)
+    elif a.question:
+        with open(a.passages, encoding="utf-8") as f:
+            print(json.dumps(answer(a.question, json.load(f)), ensure_ascii=False, indent=2))
+    else:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()
