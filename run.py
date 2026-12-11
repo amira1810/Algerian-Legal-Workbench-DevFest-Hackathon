@@ -19,6 +19,17 @@ import time
 from src.search import search
 from src.answer import answer
 from src.validate import validate_entry, connect_ro, lang_of
+import src.llm as llm
+
+MAX_PASSAGE_CHARS = 1200
+
+
+def _cap(text: str, n: int = MAX_PASSAGE_CHARS) -> str:
+    """Truncate on a word boundary, keeping the start."""
+    if len(text) <= n:
+        return text
+    cut = text.rfind(" ", 0, n)
+    return text[:cut] if cut > 0 else text[:n]
 
 
 def load_tasks(path: str) -> list[tuple[object, str]]:
@@ -61,9 +72,19 @@ def main() -> int:
         for idx, (tid, question) in enumerate(tasks):
             if tid in done:
                 continue
+            r0 = llm.RETRIES
             ts = time.time()
             try:
-                passages = search(question, top_k=8)
+                passages = search(question, top_k=6)
+                # answer.build_user needs each passage's text, but search()
+                # returns metadata only — join the text back (glue, not search()).
+                ids = [p["passage_id"] for p in passages]
+                if ids:
+                    ph = ",".join("?" * len(ids))
+                    text_of = dict(con.execute(
+                        f"SELECT id, text FROM passage WHERE id IN ({ph})", ids).fetchall())
+                    for p in passages:
+                        p["text"] = _cap(text_of.get(p["passage_id"], ""))
                 res = answer(question, passages)
                 entry = {"id": tid, "question": question,
                          "lang": lang_of(question), **res}
@@ -75,12 +96,13 @@ def main() -> int:
                          "answer": "", "refused": True,
                          "citations": [], "passages": []}
                 print(f"[{idx}] id={tid} ERROR {type(e).__name__}: {e}", file=sys.stderr)
+            retries = llm.RETRIES - r0
             results.append(entry)
             done.add(tid)
             with open(out_path, "w", encoding="utf-8") as f:   # write after each answer
                 json.dump(results, f, ensure_ascii=False, indent=2)
-            print(f"[{idx}] id={tid} refused={entry['refused']} {time.time() - ts:.2f}s",
-                  file=sys.stderr)
+            print(f"[{idx}] id={tid} refused={entry['refused']} retries={retries} "
+                  f"{time.time() - ts:.2f}s", file=sys.stderr)
     finally:
         con.close()
 
