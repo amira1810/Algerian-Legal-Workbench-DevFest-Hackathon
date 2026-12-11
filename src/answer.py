@@ -15,6 +15,7 @@ import argparse, json, os, re, sqlite3, sys
 
 from scraping.parse import norm
 from src.llm import chat
+from src.validate import norm_nows
 
 SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
 1. Si la reponse n est pas dans les passages : "refused": true et "citations": [].
@@ -83,6 +84,9 @@ def answer(question, passages):
             continue
         ntxt = norm(txt, lang)                       # normalise espaces / sauts de ligne
         p = next((p for p in passages if ntxt and ntxt in norm(p["text"], lang)), None)
+        if p is None:                                # repli : ignorer les blancs des deux côtés
+            nws = norm_nows(txt, lang)
+            p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
         if p is None:
             continue                                 # piège 1 : le modèle a résumé
         citations.append({"text": txt, "article": p["article_label"]})  # libellé réel, pas inventé

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -27,6 +28,20 @@ if _ROOT not in sys.path:
 from scraping.parse import norm  # noqa: E402
 
 DEFAULT_DB = os.path.join(_ROOT, "data", "jo.db")
+
+
+def norm_nows(text, lang="AR") -> str:
+    """norm() puis suppression de TOUS les blancs (espace, tab, \n, ... NBSP)."""
+    return re.sub(r"\s+", "", norm(text, lang))
+
+
+# Même suppression côté SQL sur passage.norm : espace, \t, \n, \r, \f, \v et
+# NBSP char(160) que l'extraction PDF insère.
+_NORM_NOWS_SQL = (
+    "replace(replace(replace(replace(replace(replace(replace("
+    "norm, char(32), ''), char(9), ''), char(10), ''), char(13), ''), "
+    "char(12), ''), char(11), ''), char(160), '')"
+)
 
 
 def lang_of(text: str) -> str:
@@ -60,9 +75,20 @@ def validate_entry(entry: dict, con: sqlite3.Connection) -> tuple[list[str], boo
     for c in entry.get("citations") or []:
         txt = c.get("text") if isinstance(c, dict) else None
         n = norm(txt, lang) if txt else ""
-        if n and con.execute(
-            "SELECT 1 FROM passage WHERE instr(norm, ?) > 0 LIMIT 1", (n,)
-        ).fetchone():
+        ok = False
+        if n:
+            # chemin rapide : comparaison exacte (inchangé)
+            ok = con.execute(
+                "SELECT 1 FROM passage WHERE instr(norm, ?) > 0 LIMIT 1", (n,)
+            ).fetchone() is not None
+            # repli (seulement si l'exact échoue) : ignorer les blancs des deux côtés
+            if not ok:
+                nws = norm_nows(txt, lang)
+                ok = bool(nws) and con.execute(
+                    f"SELECT 1 FROM passage WHERE instr({_NORM_NOWS_SQL}, ?) > 0 LIMIT 1",
+                    (nws,),
+                ).fetchone() is not None
+        if ok:
             valid.append(c)
         else:
             dropped.append(txt or "")
