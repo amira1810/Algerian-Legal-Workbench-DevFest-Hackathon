@@ -1,0 +1,350 @@
+[
+  {
+    "id": "q01",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q02",
+    "answer": "La fonction de membre de l’autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, sauf les activités d’enseignement supérieur et de la recherche scientifique exercées à titre accessoire. Par ailleurs, les membres de l’autorité déposent une déclaration de leur patrimoine auprès de l’autorité compétente.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "La fonction de membre de l’autorité est incompatible avec tout mandat électif, tout emploi public, toute activité professionnelle ou responsabilité exécutive dans un parti politique ou un syndicat ou une association, à l’exception des activités d’enseignement supérieur et de la recherche scientifique, exercées à titre accessoire.",
+        "article": "Loi n° 23-19, Art. 45"
+      },
+      {
+        "text": "Les membres de l’autorité déposent, auprès de l’autorité compétente, une déclaration de leur patrimoine, conformément à la législation en vigueur.",
+        "article": "Loi n° 23-19, Art. 45"
+      }
+    ],
+    "passages": [
+      "F2023077-T01-A045-1"
+    ]
+  },
+  {
+    "id": "q03",
+    "answer": "Le Ksar de Sfissifa se distingue par trois styles architecturaux : l'architecture religieuse représentée par la mosquée implantée au cœur du Ksar, l'école coranique et la zaouia, l’architecture civile représentée par les maisons, les boutiques et la place publique, et l'architecture militaire représentée par les tours édifiées aux entrées principales du Ksar ainsi que dans son périmètre extérieur.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Il se distingue par trois styles architecturaux, à savoir : l'architecture religieuse représentée par la mosquée implantée au cœur du Ksar, l'école coranique et la zaouia, l’architecture civile représentée par les maisons, les boutiques et la place publique, et l'architecture militaire représentée par les tours édifiées aux entrées principales du Ksar ainsi que dans son périmètre extérieur.",
+        "article": "Décret exécutif n° 26-135, Art. 2"
+      }
+    ],
+    "passages": [
+      "F2026027-T05-A002-1"
+    ]
+  },
+  {
+    "id": "q04",
+    "answer": "Le conseil d'administration de l'école est présidé par le ministre chargé de la jeunesse ou son représentant. Au titre des principaux secteurs utilisateurs, il comprend un représentant du ministre chargé de l’intérieur et des collectivités locales, un représentant du ministre chargé de la culture et des arts, un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises, un représentant du ministre chargé du tourisme et de l’artisanat et un représentant du ministre chargé des sports.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "le conseil d'administration de l'école, présidé par le ministre chargé de la jeunesse ou son représentant, comprend, au titre des principaux secteurs utilisateurs : \n— un représentant du ministre chargé de l’intérieur et des collectivités locales ;\n— un représentant du ministre chargé de la culture et des arts ;\n— un représentant du ministre chargé de l’économie de la connaissance, des start-up et des micro-entreprises ;\n— un représentant du ministre chargé du tourisme et de l’artisanat ;\n— un représentant du ministre chargé des sports ;",
+        "article": "Loi n° 14-05, Art. 6"
+      }
+    ],
+    "passages": [
+      "F2026077-T02-A006-1"
+    ]
+  },
+  {
+    "id": "q05",
+    "answer": "L'arrêté fait à Alger le 30 mars 2023 et publié au Journal officiel de la République algérienne a été signé par Mohamed BOUSLIMANI.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Fait à Alger, le 8 Ramadhan 1444 correspondant au 30 mars 2023.\nMohamed BOUSLIMANI.",
+        "article": "Arrêté, Art. 4"
+      }
+    ],
+    "passages": [
+      "F2023041-T02-A004-1"
+    ]
+  },
+  {
+    "id": "q06",
+    "answer": "Le recours des agents des douanes à l'expertise ou à l'analyse est limité aux marchandises présentant des caractéristiques et des particularités techniques ou scientifiques complexes, pour lesquelles le service des douanes éprouve des difficultés d'appréciation des éléments déclarés, dûment justifiées.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Le recours des agents des douanes à l'expertise ou à l'analyse, est limité aux marchandises présentant des caractéristiques et des particularités techniques ou scientifiques complexes, pour lesquelles le service des douanes éprouve des difficultés d'appréciation des éléments déclarés, dûment justifiées.",
+        "article": "Loi n° 11-10, Art. 6"
+      }
+    ],
+    "passages": [
+      "F2021067-T02-A006-1"
+    ]
+  },
+  {
+    "id": "q07",
+    "answer": "L'absence du destinataire de l'acte est constatée par procès-verbal si la durée d'absence est indéterminée ou telle que la notification ne puisse être faite dans les délais prévus. En cas de défaut de renseignements utiles, le procureur militaire de la République peut requérir tous agents de la force publique pour procéder à des recherches afin de découvrir l'adresse de l'intéressé.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "L’absence du destinataire de l’acte est constatée par procès-verbal si la durée d’absence est indéterminée ou telle que la notification ne puisse être faite dans les délais prévus par l’article 213 ci-dessus.",
+        "article": "Ordonnance n° 26-01, Art. 216"
+      },
+      {
+        "text": "A défaut de renseignements utiles, le procureur militaire de la République, peut requérir tous agents de la force publique de procéder à des recherches en vue de découvrir l’adresse de l’intéressé.",
+        "article": "Ordonnance n° 26-01, Art. 216"
+      }
+    ],
+    "passages": [
+      "F2026055-T02-A216-1"
+    ]
+  },
+  {
+    "id": "q08",
+    "answer": "L'article 28 prévoit l'acheminement gratuit des appels d'urgence et la fourniture gratuite de l’information de localisation de l’appelant, ainsi que des plans d'urgence et des mesures d'urgence de rétablissement des services.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "28.1 Acheminement gratuit des appels d'urgence et fourniture gratuite de l’information de localisation de l’appelant",
+        "article": "Décret exécutif n° 21-357, Art. 28"
+      },
+      {
+        "text": "28.2 Plans d'urgence",
+        "article": "Décret exécutif n° 20-61, Art. 28"
+      },
+      {
+        "text": "28.3 Mesures d'urgence de rétablissement des services",
+        "article": "Décret exécutif n° 20-61, Art. 28"
+      }
+    ],
+    "passages": [
+      "F2021072-T01-A028-1",
+      "F2020017-T01-A028-1"
+    ]
+  },
+  {
+    "id": "q09",
+    "answer": "La délégation pour signer les actes au nom du ministre de l'agriculture, du développement rural et de la pêche est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture, à M. Djamel Touahria, directeur général des forêts, ainsi qu'à M. Abdellatif Addou, directeur des services vétérinaires.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "délégation est donnée à M. Miloud Tria, directeur général de la pêche et de l'aquaculture, à l'effet de signer, au nom du ministre de l'agriculture, du développement rural et de la pêche, tous actes et décisions, à l'exclusion des arrêtés.",
+        "article": "Arrêté, Article 1er"
+      },
+      {
+        "text": "délégation est donnée à M. Djamel Touahria, directeur général des forêts, à l'effet de signer, au nom du ministre de l'agriculture, du développement rural et de la pêche, tous actes et décisions, à l'exclusion des arrêtés.",
+        "article": "Arrêté, Article 1er"
+      },
+      {
+        "text": "délégation est donnée à M. Abdellatif Addou, directeur des services vétérinaires, à l'effet de signer, au nom du ministre de l'agriculture, du développement rural et de la pêche, tous actes et décisions, à l'exclusion des arrêtés.",
+        "article": "Arrêté, Article 1er"
+      }
+    ],
+    "passages": [
+      "F2026013-T22-A001-1",
+      "F2024083-T15-A001-1",
+      "F2024083-T18-A001-1"
+    ]
+  },
+  {
+    "id": "q10",
+    "answer": "Selon le Décret exécutif n° 22-298, les procès-verbaux sont communiqués à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les quinze (15) jours qui suivent les délibérations. Le Décret exécutif n° 26-153 prévoit que les procès-verbaux sont transmis à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les huit (8) jours qui suivent les délibérations. Enfin, le Décret exécutif n° 26-132 dispose que les procès-verbaux des réunions sont adressés à l'autorité de tutelle et à chaque membre du conseil d’administration, dans les quinze (15) jours qui suivent la réunion.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Les procès-verbaux sont communiqués à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les quinze (15) jours qui suivent les délibérations.",
+        "article": "Décret exécutif n° 22-298, Art. 11"
+      },
+      {
+        "text": "Les procès-verbaux sont transmis à l’ensemble des membres du conseil d’administration et à l’autorité de tutelle, dans les huit (8) jours qui suivent les délibérations.",
+        "article": "Décret exécutif n° 26-153, Art. 10"
+      },
+      {
+        "text": "Les procès-verbaux des réunions sont adressés à l'autorité de tutelle et à chaque membre du conseil d’administration, dans les quinze (15) jours qui suivent la réunion.",
+        "article": "Décret exécutif n° 26-132, Art. 14"
+      }
+    ],
+    "passages": [
+      "F2022060-T02-A011-1",
+      "F2026031-T03-A010-1",
+      "F2026027-T01-A014-1"
+    ]
+  },
+  {
+    "id": "q11",
+    "answer": "تُصنف التعديلات التي تطرأ على مقرر المصادقة على المستلزمات الطبية إلى ثلاث فئات: تعديل صغير وهو كل تعديل تكون آثاره على جودة أو سلامة أو فعالية أو أداء المستلزم الطبي المعني ضئيلة أو معدومة، وتعديل كبير وهو كل تعديل من شأنه أن يكون له آثار معتبرة على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه، وتعديل معتدل وهو كل تعديل من شأنه أن يكون له أثر فعلي على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تعديل صغير : كل تعديل تكون آثاره على جودة أو سلامة أو فعالية أو أداء المستلزم الطبي المعني ضئيلة أو معدومة،",
+        "article": "Arrêté, المادة 4"
+      },
+      {
+        "text": "تعديل كبير : كل تعديل من شأنه أن يكون له آثار معتبرة على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه،",
+        "article": "Arrêté, المادة 4"
+      },
+      {
+        "text": "تعديل معتدل : كل تعديل من شأنه أن يكون له أثر فعلي على جودة المستلزم الطبي المعني وأمنه وفعاليته وأدائه.",
+        "article": "Arrêté, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2021062-T38-A004-1"
+    ]
+  },
+  {
+    "id": "q12",
+    "answer": "الوزراء الموقعون هم وزير التجارة وترقية الصادرات الطيب زيتوني، ووزير الصناعة والإنتاج الصيدلاني علي عون، ووزير المالية لعزيز فايد.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "وزير التجارة وترقية الصادرات\nالطيب زيتوني",
+        "article": "Arrêté interministériel, المادة 9"
+      },
+      {
+        "text": "وزير الصناعة والإنتاج الصيدلاني\nعلي عون",
+        "article": "Arrêté interministériel, المادة 8"
+      }
+    ],
+    "passages": [
+      "A2024036-T40-A009-1",
+      "A2023051-T46-A008-1"
+    ]
+  },
+  {
+    "id": "q13",
+    "answer": "تتكون أقسام البحث الخمسة من: قسم المواد المتقدمة والأسطح، وقسم التصميم والتصنيع والإنتاج الميكانيكي، وقسم البيوميكانيك والأنظمة الحية، وقسم الموائع والانتقالات الحرارية، وقسم تطوير صناعة السيارات والمركبات الحديثة.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تتكون أقسام البحث، وعددها خمسة )5 (، من :\n– قسم المواد المتقدمة والأسطح،\n– قسم التصميم والتصنيع والإنتاج الميكانيكي،\n– قسم البيوميكانيك والأنظمة الحية،\n– قسم الموائع والانتقالات الحرارية،\n– قسم تطوير صناعة السيارات والمركبات الحديثة.",
+        "article": "Arrêté interministériel, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2026025-T25-A004-1"
+    ]
+  },
+  {
+    "id": "q14",
+    "answer": "يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية عند اقتناء الكتب الالتزام باقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها الهيئة أو المؤسسة العمومية أو الجماعة المحلية صاحبة الطلب، واقتناؤها لدى مكتبات بيع الكتب الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة، وكذا اقتناء الكتب بسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من السعر الموحد للكتاب.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "اقتناء الكتب لدى مكتبات بيع الكتب الواقعة في إقليم الولاية التي توجد بها الهيئة أو المؤسسة العمومية أو الجماعة المحلية صاحبة الطلب،",
+        "article": "Décret exécutif n° 12-462, المادة 4"
+      },
+      {
+        "text": "اقتناء الكتب لدى مكتبات بيع الكتب الحاصلة على علامة الجودة التي تسلمها الوزارة المكلفة بالثقافة،",
+        "article": "Décret exécutif n° 12-462, المادة 4"
+      },
+      {
+        "text": "اقتناء الكتب بسعر موحد مع إمكانية الحصول على خصم لا يتجاوز 5% من السعر الموحد للكتاب.",
+        "article": "Décret exécutif n° 12-462, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2021049-T05-A004-1"
+    ]
+  },
+  {
+    "id": "q15",
+    "answer": "تستثنى من واجب الحصول على رخصة لممارسة نشاطات إنتاج وتوزيع واستغلال الأفلام في قاعات ومركبات قاعات السينما وفي فضاءات العرض العمومية الهيئات والمؤسسات العمومية التي تخول لها قوانينها الأساسية ممارسة النشاطات المتعلقة بالصناعة السينماتوغرافية.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تستثنى من واجب الحصول على رخصة لممارسة نشاطات إنتاج وتوزيع واستغلال الأفلام في قاعات ومركبات قاعات السينما وفي فضاءات العرض العمومية ومن التصريح بممارسة النشاطات المتعلقة بالخدمات السينماتوغرافية، الهيئات والمؤسسات العمومية التي تخول لها قوانينها الأساسية ممارسة النشاطات المتعلقة بالصناعة السينماتوغرافية.",
+        "article": "Décret exécutif n° 26-108, المادة 7"
+      }
+    ],
+    "passages": [
+      "A2026018-T02-A007-1"
+    ]
+  },
+  {
+    "id": "q16",
+    "answer": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص معايير الانتقاء والتنقيط حسب الأولوية الآتية: ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به (من 0 إلى 31 نقطة)، والتي تتكون من تطابق تخصص الشهادة مع متطلبات الرتبة (من 0 إلى 6 نقاط) ومسار الدراسة أو التكوين (من 0 إلى 7 نقاط).",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تشمل المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص، معايير الانتقاء وكذا التنقيط المخصص لكل واحد منها، حسب الأولوية الآتية : 1. ملاءمة مؤهلات تكوين المترشح مع متطلبات التكوين المراد الالتحاق به )من 0 إلى 31 نقطة( : 1.1– تطابق تخصص المؤهل أو الشهادة مع متطلبات الرتبة )من 0 إلى 6 نقاط( :",
+        "article": "Arrêté, المادة 6"
+      },
+      {
+        "text": "1.2– مسار الدراسة أو التكوين )من 0 إلى 7 نقاط( :",
+        "article": "Arrêté, المادة 6"
+      }
+    ],
+    "passages": [
+      "A2021057-T22-A006-1"
+    ]
+  },
+  {
+    "id": "q17",
+    "answer": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل من مدير الصيد البحري وتربية المائيات لولاية تيبازة، ومدير النقل لولاية تيبازة، ومدير الصناعة لولاية تيبازة، ورئيس المحطة البحرية الرئيسية لشرشال (ولاية تيبازة)، ورئيس المحطة البحرية لبوسماعيل (ولاية تيبازة)، ومدير وحدة تيبازة لشركة تسيير موانئ الصيد البحري، ومدير غرفة الصيد البحري وتربية المائيات لولاية تيبازة، ورئيس غرفة الصيد البحري وتربية المائيات لولاية تيبازة.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "يرأس اللجنة المحلية الوالي أو ممثله، وتتشكل\nمن :\n– مدير الصيد البحري وتربية المائيات لولاية تيبازة،\n– مدير النقل لولاية تيبازة،\n– مدير الصناعة لولاية تيبازة،\n– رئيس المحطة البحرية الرئيسية لشرشال )ولاية\nتيبازة(،\n– رئيس المحطة البحرية لبوسماعيل )ولاية تيبازة(،\n– مدير وحدة تيبازة لشركة تسيير موانئ الصيد البحري،\n– مدير غرفة الصيد البحري وتربية المائيات لولاية\nتيبازة،\n– رئيس غرفة الصيد البحري وتربية المائيات لولاية\nتيبازة.",
+        "article": "Arrêté interministériel, المادة 8"
+      }
+    ],
+    "passages": [
+      "A2023061-T42-A008-1"
+    ]
+  },
+  {
+    "id": "q18",
+    "answer": "يمارس التأمين التكافلي من طرف شركة التأمين المؤسسة إما من خلال شركة تأمين تمارس، حصريا، عمليات التأمين التكافلي، أو من خلال تنظيم داخلي يسمى ''نافذة'' لدى شركة تأمين تمارس عمليات التأمين التقليدي. وفي حالة النافذة، يجب على هذه الشركة أن تفصل، من الناحية الفنية والمحاسبية والمالية، عمليات التأمين التكافلي عن العمليات المتعلقة بالتأمين التقليدي.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "من خلال شركة تأمين تمارس، حصريا، عمليات التأمين التكافلي،",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      },
+      {
+        "text": "من خلال تنظيم داخلي يسمى ''نافذة'' لدى شركة تأمين تمارس عمليات التأمين التقليدي.",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      },
+      {
+        "text": "وفي هذه الحالة، يجب على هذه الشركة أن تفصل، من الناحية الفنية والمحاسبية والمالية، عمليات التأمين التكافلي عن العمليات المتعلقة بالتأمين التقليدي.",
+        "article": "Décret exécutif n° 12-18, المادة 4"
+      }
+    ],
+    "passages": [
+      "A2021014-T09-A004-1"
+    ]
+  },
+  {
+    "id": "q19",
+    "answer": "يتم إرسال الاستمارة إلى هيئة الخدمة الوطنية للارتباط في أجل لا يتعدى اثني عشر ( 12 ) يوما من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، وفي أجل لا يتعدى خمسة وأربعين ( 45 ) يوما من تاريخ التصريح بالنسبة لعسكري الاحتياط المقيم بالخارج.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "في أجل : خيرات نم ءادتبا اموي ( 12 ) نيرشعو ادحاو ىدعتي لا – التصريح، بالنسبة لعسكري الاحتياط المقيم داخل التراب الوطني، خيرات نم ءادتبا اموي ( 54 ) ينعبرأو ةسمخ ىدعتي لا – التصريح، بالنسبة لعسكري الاحتياط المقيم بالخارج.",
+        "article": "Décret exécutif n° 25-307, المادة 7"
+      }
+    ],
+    "passages": [
+      "A2025078-T05-A007-1"
+    ]
+  },
+  {
+    "id": "q20",
+    "answer": "تتكون الحاضنة من فرعين هما فرع هندسة إدارة الأعمال، الذي يكلف باستقبال ومرافقة أي مشروع ابتكاري ذي صلة مباشرة بالبحث، ومساعدة صاحب المشروع على تحقيق فكرته، وانتقاء وإثبات إمكانية تطبيق فكرة المشروع في المدى البعيد، وتقديم الدعم لأصحاب المشاريع في مجال التكوين والاستشارة والتمويل مع مرافقتهم إلى غاية إنشاء المؤسسة، ومتابعة تطور المؤسسات المنشأة من طرف الحاضنة. أما فرع صيانة وأمن التجهيزات العلمية، فيكلف بصيانة التجهيزات العلمية الموضوعة تحت تصرف الحاضنة، وضمان أمن الموقع والتجهيزات العلمية.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "تتكون الحاضنة من فرعين اثنين (2) : * فرع هندسة إدارة الأعمال، ويكلف بما يأتي : – استقبال ومرافقة أي مشروع ابتكاري ذي صلة مباشرة بالبحث، – مساعدة صاحب المشروع على تحقيق فكرته، – انتقاء وإثبات إمكانية تطبيق فكرة المشروع في المدى البعيد، – تقديم الدعم لأصحاب المشاريع في مجال التكوين والاستشارة والتمويل مع مرافقتهم إلى غاية إنشاء المؤسسة، – متابعة تطور المؤسسات المنشأة من طرف الحاضنة.",
+        "article": "Arrêté interministériel, المادة 3"
+      },
+      {
+        "text": "* فرع صيانة وأمن التجهيزات العلمية، ويكلف بما يأتي : – صيانة التجهيزات العلمية الموضوعة تحت تصرف الحاضنة، – ضمان أمن الموقع والتجهيزات العلمية.",
+        "article": "Arrêté interministériel, المادة 3"
+      }
+    ],
+    "passages": [
+      "A2024036-T35-A003-1",
+      "A2026044-T12-A003-1"
+    ]
+  }
+]

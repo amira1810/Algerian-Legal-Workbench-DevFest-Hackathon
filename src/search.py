@@ -69,7 +69,7 @@ def _connect(db: str = DEFAULT_DB) -> sqlite3.Connection:
 
 def _detect_lang(text: str) -> str:
     """Arabic script anywhere -> 'AR', else 'FR' (only used for normalisation)."""
-    return "AR" if any("؀" <= ch <= "ۿ" for ch in text) else "FR"
+    return "AR" if any("\u0600" <= ch <= "\u06ff" for ch in text) else "FR"
 
 
 def build_match(query: str, lang: str | None) -> str | None:

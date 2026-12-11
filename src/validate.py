@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """src/validate.py — citation validator.
 
-    python -m src.validate answers.json [db]
+    python -m src.validate answers.json [--tasks eval/questions.json] [--db data/jo.db]
 
 For every citation, normalise its text with scraping.parse.norm and check that it
 is a substring of some passage.norm (full scan, ~50 ms — acceptable). Citations
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -29,9 +30,23 @@ from scraping.parse import norm  # noqa: E402
 DEFAULT_DB = os.path.join(_ROOT, "data", "jo.db")
 
 
+def norm_nows(text, lang="AR") -> str:
+    """norm() puis suppression de TOUS les blancs (espace, tab, \n, ... NBSP)."""
+    return re.sub(r"\s+", "", norm(text, lang))
+
+
+# Même suppression côté SQL sur passage.norm : espace, \t, \n, \r, \f, \v et
+# NBSP char(160) que l'extraction PDF insère.
+_NORM_NOWS_SQL = (
+    "replace(replace(replace(replace(replace(replace(replace("
+    "norm, char(32), ''), char(9), ''), char(10), ''), char(13), ''), "
+    "char(12), ''), char(11), ''), char(160), '')"
+)
+
+
 def lang_of(text: str) -> str:
     """Arabic script anywhere -> 'AR', else 'FR'."""
-    return "AR" if any("؀" <= ch <= "ۿ" for ch in (text or "")) else "FR"
+    return "AR" if any("\u0600" <= ch <= "\u06ff" for ch in (text or "")) else "FR"
 
 
 def entry_lang(entry: dict) -> str:
@@ -43,6 +58,9 @@ def entry_lang(entry: dict) -> str:
 
 def connect_ro(db: str = DEFAULT_DB) -> sqlite3.Connection:
     """Read-only SQLite connection."""
+    if not os.path.isfile(db):
+        sys.exit(f"Base introuvable : {os.path.abspath(db)}\n"
+                 "Vérifie que data/jo.db existe, ou donne le chemin avec --db.")
     uri = "file:" + os.path.abspath(db).replace("\\", "/") + "?mode=ro"
     con = sqlite3.connect(uri, uri=True)
     con.execute("PRAGMA mmap_size=268435456")
@@ -57,9 +75,20 @@ def validate_entry(entry: dict, con: sqlite3.Connection) -> tuple[list[str], boo
     for c in entry.get("citations") or []:
         txt = c.get("text") if isinstance(c, dict) else None
         n = norm(txt, lang) if txt else ""
-        if n and con.execute(
-            "SELECT 1 FROM passage WHERE instr(norm, ?) > 0 LIMIT 1", (n,)
-        ).fetchone():
+        ok = False
+        if n:
+            # chemin rapide : comparaison exacte (inchangé)
+            ok = con.execute(
+                "SELECT 1 FROM passage WHERE instr(norm, ?) > 0 LIMIT 1", (n,)
+            ).fetchone() is not None
+            # repli (seulement si l'exact échoue) : ignorer les blancs des deux côtés
+            if not ok:
+                nws = norm_nows(txt, lang)
+                ok = bool(nws) and con.execute(
+                    f"SELECT 1 FROM passage WHERE instr({_NORM_NOWS_SQL}, ?) > 0 LIMIT 1",
+                    (nws,),
+                ).fetchone() is not None
+        if ok:
             valid.append(c)
         else:
             dropped.append(txt or "")
@@ -80,16 +109,33 @@ def validate_entry(entry: dict, con: sqlite3.Connection) -> tuple[list[str], boo
     return dropped, forced
 
 
+def task_ids(path: str) -> list:
+    """Ids attendus, comme run.py : item["id"] ou l'index pour une chaîne seule."""
+    with open(path, encoding="utf-8-sig") as f:
+        data = json.load(f)
+    if isinstance(data, dict):
+        data = data.get("tasks") or data.get("questions") or [data]
+    return [it.get("id", i) if isinstance(it, dict) else i for i, it in enumerate(data)]
+
+
 def main() -> int:
+    import argparse
     try:
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    if len(sys.argv) < 2:
-        sys.exit("usage: python -m src.validate answers.json [db]")
-    path = sys.argv[1]
-    db_path = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_DB
+    ap = argparse.ArgumentParser(description="Vérifie et nettoie answers.json")
+    ap.add_argument("answers")
+    ap.add_argument("db_pos", nargs="?", help=argparse.SUPPRESS)   # ancien usage : answers.json db
+    ap.add_argument("--db", default=None)
+    ap.add_argument("--tasks", default=None,
+                    help="fichier de tâches : vérifie qu'aucune question ne manque")
+    args = ap.parse_args()
+    path = args.answers
+    db_path = args.db or args.db_pos or DEFAULT_DB
+    if not os.path.isfile(path):
+        sys.exit(f"Fichier de réponses introuvable : {path}")
 
     answers = json.load(open(path, encoding="utf-8"))
     if isinstance(answers, dict):
@@ -116,11 +162,21 @@ def main() -> int:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(answers, f, ensure_ascii=False, indent=2)
 
+    missing_tasks = []
+    if a_tasks := args.tasks:
+        if not os.path.isfile(a_tasks):
+            sys.exit(f"Fichier de tâches introuvable : {a_tasks}")
+        have = {str(x) for x in ids}
+        missing_tasks = [t for t in task_ids(a_tasks) if str(t) not in have]
+        if missing_tasks:
+            print(f"ERROR: {len(missing_tasks)} tâche(s) sans réponse : {missing_tasks}",
+                  file=sys.stderr)
+
     valid = sum(1 for a in answers if not a.get("refused"))
     print(f"total={len(answers)} valid={valid} dropped={dropped_total} "
           f"forced_refusals={forced_total}")
 
-    if missing or dups:
+    if missing or dups or missing_tasks:
         if missing:
             print(f"ERROR: missing id at indices {missing}", file=sys.stderr)
         if dups:

@@ -15,6 +15,7 @@ import argparse, json, os, re, sqlite3, sys
 
 from scraping.parse import norm
 from src.llm import chat
+from src.validate import norm_nows
 
 SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
 1. Si la reponse n est pas dans les passages : "refused": true et "citations": [].
@@ -22,10 +23,25 @@ SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PAS
 3. Chaque phrase doit etre appuyee par une citation copiee MOT POUR MOT depuis un passage.
 4. N invente jamais un numero d article, une date ou un chiffre.
 5. Une a trois phrases maximum.
+6. Si les passages ne repondent pas a la question, ne dis pas "les textes ne precisent pas" : mets "refused": true.
+7. Pas de renvois du type [1] ou [3] dans "answer". Pour une question en arabe, aucune phrase en francais dans "answer".
 Sortie : un seul objet JSON, sans texte autour, sans balises Markdown, de la forme :
 {"answer": "...", "refused": false, "citations": [{"text": "copie exacte", "article": "libelle de l article"}], "passages": ["passage_id"]}"""
 
-ARABIC = re.compile(r"[-ۿ]")
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+REFS = re.compile(r"\s*\[\d+(?:\s*[,-]\s*\d+)*\]")   # « [4] », « [1, 3] »
+# réponse qui dit « ce n'est pas dans les textes » : c'est un refus, même avec une citation
+NO_INFO = re.compile(
+    r"ne (?:pr[ée]cisent|mentionnent|contiennent|comportent|indiquent|permettent) pas"
+    r"|ne (?:pr[ée]cise|mentionne|contient|comporte|indique) pas"
+    r"|n['’]est pas (?:mentionn|pr[ée]cis|indiqu)|ne figure pas|aucune information"
+    r"|لم (?:تذكر|يذكر|تحدد|يحدد|تتضمن|يتضمن|تنص|ينص|يرد|ترد)"
+    r"|لا (?:تتضمن|يتضمن|تذكر|يذكر|تحدد|تنص|توجد|يوجد)|غير (?:مذكور|محدد)", re.I)
+
+
+def says_no_info(ans):
+    """True si la réponse commence par dire que l'info n'est pas dans les passages."""
+    return bool(NO_INFO.search(ans.split(".")[0][:160]))
 
 
 def vide():
@@ -68,14 +84,17 @@ def answer(question, passages):
             continue
         ntxt = norm(txt, lang)                       # normalise espaces / sauts de ligne
         p = next((p for p in passages if ntxt and ntxt in norm(p["text"], lang)), None)
+        if p is None:                                # repli : ignorer les blancs des deux côtés
+            nws = norm_nows(txt, lang)
+            p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
         if p is None:
             continue                                 # piège 1 : le modèle a résumé
         citations.append({"text": txt, "article": p["article_label"]})  # libellé réel, pas inventé
         if p["passage_id"] not in ids:
             ids.append(p["passage_id"])
 
-    ans = str(data.get("answer") or "").strip()
-    if not citations or not ans:
+    ans = REFS.sub("", str(data.get("answer") or "")).strip()
+    if not citations or not ans or says_no_info(ans):
         return vide()
     return {"answer": ans, "refused": False, "citations": citations, "passages": ids}
 
@@ -111,12 +130,13 @@ def fixtures_from_db(db_path, out_path, n=8):
 
 
 def check(res, passages):
-    """Vérifie le contrat : clés présentes + citations = sous-chaînes exactes (test 5)."""
+    """Vérifie le contrat : clés présentes + citations présentes dans un passage, après normalisation (test 5)."""
     assert set(res) == {"answer", "refused", "citations", "passages"}
     if res["refused"]:
         assert res["citations"] == []
     for c in res["citations"]:
-        assert any(c["text"] in p["text"] for p in passages), "citation inventée"
+        lang = "AR" if ARABIC.search(c["text"]) else "FR"
+        assert any(norm(c["text"], lang) in norm(p["text"], lang) for p in passages), "citation inventée"
 
 
 def demo(fixtures, db_path, out_path):
