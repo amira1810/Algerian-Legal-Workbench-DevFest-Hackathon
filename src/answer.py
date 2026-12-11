@@ -13,6 +13,7 @@ Démo (depuis la racine legal-workbench/) :
 """
 import argparse, json, os, re, sqlite3, sys
 
+from scraping.parse import norm
 from src.llm import chat
 
 SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
@@ -59,12 +60,14 @@ def answer(question, passages):
         return vide()
 
     # garde-fou : une citation doit exister mot pour mot dans un passage
+    lang = "AR" if ARABIC.search(question) else "FR"
     citations, ids = [], []
     for c in data.get("citations") or []:
         txt = (c.get("text") or "").strip().strip('"«»“”') if isinstance(c, dict) else ""
         if len(txt) < 5:
             continue
-        p = next((p for p in passages if txt in p["text"]), None)
+        ntxt = norm(txt, lang)                       # normalise espaces / sauts de ligne
+        p = next((p for p in passages if ntxt and ntxt in norm(p["text"], lang)), None)
         if p is None:
             continue                                 # piège 1 : le modèle a résumé
         citations.append({"text": txt, "article": p["article_label"]})  # libellé réel, pas inventé
