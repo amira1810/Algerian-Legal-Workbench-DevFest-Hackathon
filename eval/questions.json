@@ -1,0 +1,22 @@
+[
+  {"id": "q01", "lang": "FR", "question": "Quel est le montant des autorisations d'engagement et des crédits de paiement ouverts au titre du budget de l'Etat et mis à la disposition du Président du Conseil de la Nation ?", "expected_article_id": "F2024003-T01-A001"},
+  {"id": "q02", "lang": "FR", "question": "Avec quelles activités la fonction de membre de l'autorité est-elle incompatible et quelle déclaration les membres doivent-ils déposer ?", "expected_article_id": "F2023077-T01-A045"},
+  {"id": "q03", "lang": "FR", "question": "Quels sont les trois styles architecturaux qui distinguent le Ksar de Sfissifa lié à l'identité de la région ?", "expected_article_id": "F2026027-T05-A002"},
+  {"id": "q04", "lang": "FR", "question": "Qui préside le conseil d'administration de l'école et quels représentants de ministres en font partie au titre des principaux secteurs utilisateurs ?", "expected_article_id": "F2026077-T02-A006"},
+  {"id": "q05", "lang": "FR", "question": "Qui a signé l'arrêté fait à Alger le 30 mars 2023 et publié au Journal officiel de la République algérienne ?", "expected_article_id": "F2023041-T02-A004"},
+  {"id": "q06", "lang": "FR", "question": "Dans quels cas le recours des agents des douanes à l'expertise ou à l'analyse est-il limité concernant les marchandises ?", "expected_article_id": "F2021067-T02-A006"},
+  {"id": "q07", "lang": "FR", "question": "Comment est constatée l'absence du destinataire de l'acte et qui peut requérir les agents de la force publique pour découvrir son adresse ?", "expected_article_id": "F2026055-T02-A216"},
+  {"id": "q08", "lang": "FR", "question": "Que prévoit l'article 28 concernant l'acheminement gratuit des appels d'urgence et les plans d'urgence de rétablissement des services ?", "expected_article_id": "F2020017-T01-A028"},
+  {"id": "q09", "lang": "FR", "question": "A qui est donnée la délégation pour signer les actes au nom du ministre de l'agriculture, du développement rural et de la pêche ?", "expected_article_id": "F2025025-T33-A001"},
+  {"id": "q10", "lang": "FR", "question": "Dans quel délai les procès-verbaux des délibérations du conseil d'administration sont-ils communiqués aux membres et à l'autorité de tutelle ?", "expected_article_id": "F2022060-T02-A011"},
+  {"id": "q11", "lang": "AR", "question": "كيف تُصنف التعديلات التي تطرأ على مقرر المصادقة على المستلزمات الطبية حسب مستوى الخطر على الصحة العمومية والآثار على جودة المستلزم الطبي؟", "expected_article_id": "A2021062-T38-A004"},
+  {"id": "q12", "lang": "AR", "question": "من هم الوزراء الموقعون على القرار المنشور في الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية المتعلق بالتجارة وترقية الصادرات والصناعة والإنتاج الصيدلاني؟", "expected_article_id": "A2023051-T46-A008"},
+  {"id": "q13", "lang": "AR", "question": "ما هي أقسام البحث الخمسة المذكورة في المادة 8 من القرار الوزاري المشترك والمتعلقة بالمواد المتقدمة والأسطح والتصميم والتصنيع والبيوميكانيك؟", "expected_article_id": "A2026025-T25-A004"},
+  {"id": "q14", "lang": "AR", "question": "ما هي الالتزامات التي يجب على كل هيئة أو مؤسسة عمومية أو جماعة محلية مراعاتها عند اقتناء الكتب لدى مكتبات بيع الكتب؟", "expected_article_id": "A2021049-T05-A004"},
+  {"id": "q15", "lang": "AR", "question": "ما هي الهيئات والمؤسسات العمومية المستثناة من واجب الحصول على رخصة لممارسة نشاطات إنتاج وتوزيع واستغلال الأفلام في قاعات السينما؟", "expected_article_id": "A2026018-T02-A007"},
+  {"id": "q16", "lang": "AR", "question": "ما هي معايير الانتقاء والتنقيط المعتمدة في المسابقة على أساس الشهادات للالتحاق بالتكوين المتخصص وملاءمة مؤهلات المترشح؟", "expected_article_id": "A2021081-T33-A006"},
+  {"id": "q17", "lang": "AR", "question": "من يرأس اللجنة المحلية وما هي تشكيلتها المكونة من مدير الصيد البحري وتربية المائيات ومدير النقل لولاية تيبازة؟", "expected_article_id": "A2023043-T29-A007"},
+  {"id": "q18", "lang": "AR", "question": "كيف يمارس التأمين التكافلي من طرف شركة التأمين المؤسسة حسب الكيفيتين المذكورتين في المادة 4؟", "expected_article_id": "A2021014-T09-A004"},
+  {"id": "q19", "lang": "AR", "question": "ما هي الآجال المحددة لإرسال الاستمارة المتعلقة بتغيير مكان الإقامة العائلية إلى هيئة الخدمة الوطنية للارتباط؟", "expected_article_id": "A2025078-T05-A007"},
+  {"id": "q20", "lang": "AR", "question": "من أي فرعين تتكون الحاضنة وما هي المهام الموكلة لفرع هندسة إدارة الأعمال وفرع صيانة وأمن التجهيزات العلمية؟", "expected_article_id": "A2025063-T04-A003"}
+]
