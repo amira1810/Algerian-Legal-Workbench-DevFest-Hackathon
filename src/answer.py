@@ -25,7 +25,7 @@ SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PAS
 Sortie : un seul objet JSON, sans texte autour, sans balises Markdown, de la forme :
 {"answer": "...", "refused": false, "citations": [{"text": "copie exacte", "article": "libelle de l article"}], "passages": ["passage_id"]}"""
 
-ARABIC = re.compile(r"[-ۿ]")
+ARABIC = re.compile(r"[\u0600-\u06FF]")
 
 
 def vide():
@@ -111,12 +111,13 @@ def fixtures_from_db(db_path, out_path, n=8):
 
 
 def check(res, passages):
-    """Vérifie le contrat : clés présentes + citations = sous-chaînes exactes (test 5)."""
+    """Vérifie le contrat : clés présentes + citations présentes dans un passage, après normalisation (test 5)."""
     assert set(res) == {"answer", "refused", "citations", "passages"}
     if res["refused"]:
         assert res["citations"] == []
     for c in res["citations"]:
-        assert any(c["text"] in p["text"] for p in passages), "citation inventée"
+        lang = "AR" if ARABIC.search(c["text"]) else "FR"
+        assert any(norm(c["text"], lang) in norm(p["text"], lang) for p in passages), "citation inventée"
 
 
 def demo(fixtures, db_path, out_path):

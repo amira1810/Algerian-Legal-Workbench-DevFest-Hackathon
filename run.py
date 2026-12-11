@@ -3,10 +3,10 @@
 
     python run.py tasks.json answers.json
 
-tasks.json: a list of strings, OR a list of {id, question}.
+tasks.json: a list of strings, OR a list of {id, question | brief | document}.
   id = the list index (for strings) or item["id"].
 
-Per question: passages = search(q, top_k=8); res = answer(q, passages);
+Per question: passages = find(q); res = answer(q, passages). Per brief: draft().
 validate; append. The output file is rewritten after EACH answer, and ids
 already present in it are skipped (resume). One bad question never kills the run.
 """
@@ -32,17 +32,34 @@ def _cap(text: str, n: int = MAX_PASSAGE_CHARS) -> str:
     return text[:cut] if cut > 0 else text[:n]
 
 
-def load_tasks(path: str) -> list[tuple[object, str]]:
-    data = json.load(open(path, encoding="utf-8"))
+def load_tasks(path: str) -> list[tuple[object, dict]]:
+    """Questions, documents et briefs. Une chaîne seule = une question."""
+    with open(path, encoding="utf-8-sig") as f:
+        data = json.load(f)
     tasks = []
     for i, item in enumerate(data):
-        if isinstance(item, str):
-            tasks.append((i, item))
-        elif isinstance(item, dict):
-            tasks.append((item.get("id", i), item["question"]))
-        else:
-            tasks.append((i, str(item)))
+        if not isinstance(item, dict):
+            item = {"question": str(item)}
+        tasks.append((item.get("id", i), item))
     return tasks
+
+
+def find(con, query: str, lang: str | None = None, top_k: int = 8) -> list[dict]:
+    """search() + le texte et la référence complète (loi + article) de chaque passage."""
+    passages = search(query, top_k=top_k, lang=lang)
+    ids = [p["passage_id"] for p in passages]
+    if not ids:
+        return []
+    marks = ",".join("?" * len(ids))
+    rows = con.execute(
+        "SELECT passage_id, text, citation_text, article_label FROM v_passage "
+        f"WHERE passage_id IN ({marks})", ids).fetchall()
+    info = {r[0]: r[1:] for r in rows}
+    for p in passages:
+        text, law, article = info[p["passage_id"]]
+        p["text"] = _cap(text)
+        p["article_label"] = f"{law}, {article}"
+    return passages
 
 
 def main() -> int:
@@ -69,33 +86,33 @@ def main() -> int:
     con = connect_ro()
     t0 = time.time()
     try:
-        for idx, (tid, question) in enumerate(tasks):
+        for idx, (tid, task) in enumerate(tasks):
             if tid in done:
                 continue
             r0 = llm.RETRIES
             ts = time.time()
+            question = (task.get("question")
+                        or f"{task.get('brief', '')} {task.get('instruction', '')}".strip())
+            refused = {"answer": "", "refused": True, "citations": [], "passages": []}
             try:
-                passages = search(question, top_k=6)
-                # answer.build_user needs each passage's text, but search()
-                # returns metadata only — join the text back (glue, not search()).
-                ids = [p["passage_id"] for p in passages]
-                if ids:
-                    ph = ",".join("?" * len(ids))
-                    text_of = dict(con.execute(
-                        f"SELECT id, text FROM passage WHERE id IN ({ph})", ids).fetchall())
-                    for p in passages:
-                        p["text"] = _cap(text_of.get(p["passage_id"], ""))
-                res = answer(question, passages)
-                entry = {"id": tid, "question": question,
-                         "lang": lang_of(question), **res}
+                if "question" in task:
+                    res = answer(question, find(con, question, lang_of(question), top_k=6))
+                elif "brief" in task:
+                    from src.draft import draft
+                    res = draft(task["brief"], task.get("instruction", ""),
+                                search=lambda q, lang, top_k=3: find(con, q, lang, top_k))
+                else:
+                    print(f"[{idx}] id={tid} DOCUMENT : pas encore géré", file=sys.stderr)
+                    res = refused
+                entry = {"id": tid, "question": question, "lang": lang_of(question), **res}
                 dropped, _ = validate_entry(entry, con)
                 for txt in dropped:
                     print(f"[{idx}] id={tid} DROP {txt[:70]!r}", file=sys.stderr)
             except Exception as e:                      # one bad question never kills the run
-                entry = {"id": tid, "question": question, "lang": lang_of(question),
-                         "answer": "", "refused": True,
-                         "citations": [], "passages": []}
+                entry = {"id": tid, **refused}
                 print(f"[{idx}] id={tid} ERROR {type(e).__name__}: {e}", file=sys.stderr)
+            entry.pop("question", None)                 # hors du format demandé
+            entry.pop("lang", None)
             retries = llm.RETRIES - r0
             results.append(entry)
             done.add(tid)

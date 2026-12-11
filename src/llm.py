@@ -23,7 +23,6 @@ OLLAMA_URL = "http://localhost:11434/api/chat"
 TIMEOUT = 30                    # seconds per attempt (not 60)
 MAX_ATTEMPTS = 3
 RETRYABLE_HTTP = {429, 500, 502, 503, 504}
-RETRY_429_WAIT = 15.0           # free-tier quota window ~60s: back off 15s, not 2/6s
 RETRIES = 0                     # total retries performed (run.py reads deltas)
 
 
@@ -32,9 +31,7 @@ def reset_retries():
     RETRIES = 0
 
 
-def _backoff(attempt, label):
-    if label == "429":
-        return RETRY_429_WAIT + random.uniform(0.0, 1.0)   # quota window
+def _backoff(attempt):
     base = 2.0 if attempt == 1 else 6.0
     return base + random.uniform(0.0, 1.0)          # exp backoff + jitter
 
@@ -42,7 +39,7 @@ def _backoff(attempt, label):
 def _retry(attempt, label):
     global RETRIES
     RETRIES += 1
-    wait = _backoff(attempt, label)
+    wait = _backoff(attempt)
     print(f"retry {attempt}/{MAX_ATTEMPTS} after {label}, waiting {wait:.1f}s",
           file=sys.stderr, flush=True)
     time.sleep(wait)
@@ -121,7 +118,7 @@ def gemini(model, system, user, temperature):
     parts = (cands[0].get("content") or {}).get("parts", []) if isinstance(cands[0], dict) else []
     if not parts or not any(isinstance(p, dict) and "text" in p for p in parts):
         raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
-    return "".join(p.get("text", "") for p in parts)
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
 def ollama(model, system, user, temperature):
@@ -145,6 +142,8 @@ def openai_compatible(model, system, user, temperature):
         "temperature": temperature,
         "response_format": {"type": "json_object"},
     }, {"Authorization": f"Bearer {key}"}, timeout=120)
+    if "choices" not in data:
+        raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
     return data["choices"][0]["message"]["content"]
 
 
