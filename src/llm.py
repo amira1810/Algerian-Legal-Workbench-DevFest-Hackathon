@@ -1,14 +1,17 @@
 """
-src/llm.py : passerelle vers le modèle.
+src/llm.py — AI gateway: ONE setting (`LLM`) chooses the provider AND the model.
 
-Un seul réglage dans .env, au format  LLM=fournisseur:modele
+.env:
+    LLM=openai:google/gemma-4-31B    hosted, OpenAI-compatible (ai-grid)
+    LLM=ollama:qwen3:4b              local, Ollama  (http://localhost:11434)
 
-    gemini  API Google, clé GEMINI_API_KEY            (utilisé actuellement)
-    ollama  modèle local, Ollama doit tourner         (pas encore testé)
-    openai  toute API au format OpenAI, avec
-            OPENAI_API_KEY et OPENAI_BASE_URL         (pas encore testé)
+Providers
+    openai   any OpenAI-compatible API   -> OPENAI_API_KEY + OPENAI_BASE_URL
+    ollama   a local Ollama server       -> OLLAMA_URL (default .../api/chat)
 
-Sans réglage LLM, on utilise gemini:gemini-3.8-flash.
+If LLM is unset, it defaults to  openai:google/gemma-4-31B.
+The jury can point LLM at any model the chosen provider exposes, e.g.
+    LLM=openai:<other-hosted-model>   or   LLM=ollama:<other-local-model>
 """
 import json, os, random, socket, sys, time, urllib.error, urllib.request
 
@@ -16,11 +19,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT = "gemini:gemini-3.8-flash"
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-OLLAMA_URL = "http://localhost:11434/api/chat"
+DEFAULT_PROVIDER = "openai"
+DEFAULT_MODEL = "google/gemma-4-31B"
+DEFAULT = f"{DEFAULT_PROVIDER}:{DEFAULT_MODEL}"
 
-TIMEOUT = 30                    # seconds per attempt (not 60)
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL") or "https://app.ai-grid.io/v1"
+OLLAMA_URL = os.environ.get("OLLAMA_URL") or "http://localhost:11434/api/chat"
+
+TIMEOUT = 30                    # seconds per attempt (hosted)
+OLLAMA_TIMEOUT = 600            # local models can be slow / large
 MAX_ATTEMPTS = 3
 RETRYABLE_HTTP = {429, 500, 502, 503, 504}
 RETRIES = 0                     # total retries performed (run.py reads deltas)
@@ -62,7 +69,7 @@ def need(name):
     return value
 
 
-def post(url, body, headers=None, timeout=TIMEOUT):
+def _post(url, body, headers=None, timeout=TIMEOUT):
     req = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json",
@@ -101,58 +108,60 @@ def post(url, body, headers=None, timeout=TIMEOUT):
             raise
 
 
-def gemini(model, system, user, temperature):
-    data = post(GEMINI_URL.format(model=model), {
-        "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {"temperature": temperature,
-                             "responseMimeType": "application/json"},
-    }, {"x-goog-api-key": need("GEMINI_API_KEY")})
-    if isinstance(data, dict) and "error" in data:
-        err = data["error"]
-        raise RuntimeError(err.get("message", json.dumps(err))
-                           if isinstance(err, dict) else str(err))
-    cands = data.get("candidates") if isinstance(data, dict) else None
-    if not cands:
-        raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
-    parts = (cands[0].get("content") or {}).get("parts", []) if isinstance(cands[0], dict) else []
-    if not parts or not any(isinstance(p, dict) and "text" in p for p in parts):
-        raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
-    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+def _error_message(data):
+    err = data.get("error") if isinstance(data, dict) else None
+    if not err:
+        return None
+    return err.get("message", json.dumps(err)) if isinstance(err, dict) else str(err)
 
 
-def ollama(model, system, user, temperature):
-    data = post(OLLAMA_URL, {
+def _openai(model, system, user, temperature):
+    """Hosted OpenAI-compatible API (ai-grid, OpenAI, ...)."""
+    data = _post(OPENAI_BASE_URL.rstrip("/") + "/chat/completions", {
+        "model": model,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": user}],
+        "temperature": temperature,
+        "response_format": {"type": "json_object"},
+    }, {"Authorization": f"Bearer {need('OPENAI_API_KEY')}"}, timeout=TIMEOUT)
+    err = _error_message(data)
+    if err:
+        raise RuntimeError(err)
+    choices = data.get("choices") if isinstance(data, dict) else None
+    msg = choices[0].get("message") if choices and isinstance(choices[0], dict) else None
+    if not isinstance(msg, dict) or msg.get("content") is None:
+        raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
+    return msg["content"]
+
+
+def _ollama(model, system, user, temperature):
+    """Local Ollama server (native /api/chat, no key)."""
+    data = _post(OLLAMA_URL, {
         "model": model,
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
         "stream": False,
         "format": "json",
         "options": {"temperature": temperature, "num_ctx": 8192},
-    }, timeout=600)
-    return data["message"]["content"]
-
-
-def openai_compatible(model, system, user, temperature):
-    key, base = need("OPENAI_API_KEY"), need("OPENAI_BASE_URL")
-    data = post(base.rstrip("/") + "/chat/completions", {
-        "model": model,
-        "messages": [{"role": "system", "content": system},
-                     {"role": "user", "content": user}],
-        "temperature": temperature,
-        "response_format": {"type": "json_object"},
-    }, {"Authorization": f"Bearer {key}"}, timeout=120)
-    if "choices" not in data:
+    }, timeout=OLLAMA_TIMEOUT)
+    err = _error_message(data)
+    if err:
+        raise RuntimeError(err)
+    msg = data.get("message") if isinstance(data, dict) else None
+    if not isinstance(msg, dict) or msg.get("content") is None:
         raise RuntimeError(f"unexpected response: {json.dumps(data)[:500]}")
-    return data["choices"][0]["message"]["content"]
+    return msg["content"]
 
 
-PROVIDERS = {"gemini": gemini, "ollama": ollama, "openai": openai_compatible}
+PROVIDERS = {"openai": _openai, "ollama": _ollama}
 
 
 def chat(system, user, temperature=0):
     setting = os.environ.get("LLM") or DEFAULT
     provider, _, model = setting.partition(":")
-    if provider not in PROVIDERS or not model:
-        raise RuntimeError(f"Réglage LLM invalide : {setting!r} (attendu fournisseur:modele)")
+    provider, model = provider.strip(), model.strip() or DEFAULT_MODEL
+    if provider not in PROVIDERS:
+        raise RuntimeError(
+            f"Fournisseur LLM inconnu : {provider!r} "
+            f"(attendu : {', '.join(PROVIDERS)} ; ex. LLM=openai:google/gemma-4-31B)")
     return PROVIDERS[provider](model, system, user, temperature)
