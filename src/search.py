@@ -5,6 +5,12 @@ Usage:
     python src/search.py --lang FR --top 5 "delai de recours"
     python src/search.py --lang AR --top 5 "قرار"
     python src/search.py --include-preambles "قرار"   # keep kind='preambule'
+    python src/search.py --min-score -20 "..."         # relevance gate (off by default)
+
+`min_score` is a caller-supplied relevance floor; it defaults to None (gate off).
+A fixed floor is not safe by default (garbage like "the of and" scores more
+negative than answerable questions), so the refuse/accept decision is left to the
+answer layer / validator, which can see the passage text.
 """
 from __future__ import annotations
 
@@ -69,24 +75,27 @@ def _detect_lang(text: str) -> str:
 def build_match(query: str, lang: str | None) -> str | None:
     """Turn raw user input into a safe FTS5 MATCH expression, or None."""
     query = query.translate(_ARABIC_DIGITS)
-    query = norm(query, lang if lang in ("FR", "AR") else _detect_lang(query))
+    nlang = lang if lang in ("FR", "AR") else _detect_lang(query)
+    query = norm(query, nlang)
     # Keep only tokens with at least one letter/digit: a quoted "?"/"؟" is an
     # empty FTS5 phrase that silently matches nothing.
     tokens = [t for t in query.split() if any(ch.isalnum() for ch in t)]
     if not tokens:
         return None
-    # Each token becomes a quoted FTS5 string; internal " is doubled. Tokens are
-    # OR-ed (standard BM25 retrieval): AND would require every question word --
-    # including "quel"/"est" -- to appear in the passage, giving 0 recall.
+    # OR-ed (standard BM25 retrieval): AND would require every question word to
+    # appear in the passage, giving 0 recall on natural questions. Function
+    # words carry near-zero IDF under BM25, so they are left in place.
     return " OR ".join('"' + t.replace('"', '""') + '"' for t in tokens)
 
 
 def search(query: str, top_k: int = 10, lang: str | None = None,
-           include_preambles: bool = False, db: str = DEFAULT_DB) -> list[dict]:
+           include_preambles: bool = False, min_score: float | None = None,
+           db: str = DEFAULT_DB) -> list[dict]:
     """Return up to `top_k` passages, best BM25 first. Never raises.
 
-    `kind` is one of 'article', 'preambule', 'annexe'. Preambles (visas) are
-    excluded unless `include_preambles=True` — a preamble must never be cited.
+    `min_score` is an optional relevance gate: if the best bm25 score is worse
+    (greater) than the floor, return [] — FTS5 bm25 is negative, more-negative
+    = better. Default None (gate off).
     """
     try:
         if query is None or not str(query).strip():
@@ -105,6 +114,10 @@ def search(query: str, top_k: int = 10, lang: str | None = None,
             ).fetchall()
         finally:
             con.close()
+        if not rows:
+            return []
+        if min_score is not None and rows[0][7] > min_score:
+            return []
         return [
             {
                 "passage_id": r[0],
@@ -135,10 +148,13 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--include-preambles", action="store_true",
                     help="include kind='preambule' passages (never citable)")
+    ap.add_argument("--min-score", type=float, default=None,
+                    help="optional relevance gate: refuse if best bm25 > this floor")
     ap.add_argument("--db", default=DEFAULT_DB)
     a = ap.parse_args()
     results = search(a.query, top_k=a.top, lang=a.lang,
-                     include_preambles=a.include_preambles, db=a.db)
+                     include_preambles=a.include_preambles,
+                     min_score=a.min_score, db=a.db)
     print(json.dumps(results, ensure_ascii=False, indent=2))
     return 0
 
