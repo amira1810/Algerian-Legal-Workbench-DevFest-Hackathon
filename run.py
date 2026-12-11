@@ -24,6 +24,7 @@ from src.validate import validate_entry, connect_ro, lang_of
 import src.llm as llm
 
 MAX_PASSAGE_CHARS = 1200
+MAX_RUNTIME = int(os.environ.get("MAX_RUNTIME", 40 * 60))   # budget global d'une exécution (s)
 
 
 def _cap(text: str, n: int = MAX_PASSAGE_CHARS) -> str:
@@ -103,6 +104,31 @@ def find(con, query: str, lang: str | None = None, top_k: int = 8) -> list[dict]
     return passages
 
 
+def _render_check(findings) -> str:
+    """Rendu Markdown lisible d'une liste de findings (Manquant puis Contraire)."""
+    if not findings:
+        return ""
+    lines = []
+    for typ, title in (("manquant", "Manquant"), ("contraire", "Contraire")):
+        group = [f for f in findings if f.get("type") == typ]
+        if not group:
+            continue
+        lines.append(f"## {title}")
+        for f in group:
+            lines.append(f"- **{f.get('article', '')}** (page {f.get('page')})")
+            if f.get("requirement"):
+                lines.append(f"  **Exigence :** {f['requirement']}")
+            if f.get("citation"):
+                lines.append(f"  > {f['citation']}")
+            if f.get("explanation"):
+                lines.append(f"  {f['explanation']}")
+            if f.get("fix"):
+                lines.append(f"  **Correctif :** {f['fix']}")
+            if f.get("url"):
+                lines.append(f"  [source]({f['url']})")
+    return "\n".join(lines)
+
+
 def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -143,16 +169,30 @@ def main() -> int:
                         or f"{task.get('brief', '')} {task.get('instruction', '')}".strip())
             refused = {"answer": "", "refused": True, "citations": [], "passages": []}
             try:
-                if "question" in task:
-                    res = answer(question, find(con, question, lang_of(question), top_k=6))
+                if task.get("type") == "check":
+                    from src.check import check as run_check
+                    document = task.get("document") or task.get("text") or ""
+                    ent_lang = lang_of(document)
+                    findings = run_check(document, ent_lang, con=con,
+                                         deadline=t0 + MAX_RUNTIME)
+                    res = {"answer": _render_check(findings),
+                           "refused": len(findings) == 0,
+                           "citations": [{"text": f["citation"], "article": f["article"]}
+                                         for f in findings],
+                           "passages": [f["passage_id"] for f in findings]}
+                elif "question" in task:
+                    ent_lang = lang_of(question)
+                    res = answer(question, find(con, question, ent_lang, top_k=6))
                 elif "brief" in task:
+                    ent_lang = lang_of(question)
                     from src.draft import draft
                     res = draft(task["brief"], task.get("instruction", ""),
                                 search=lambda q, lang, top_k=3: find(con, q, lang, top_k))
                 else:
+                    ent_lang = lang_of(question)
                     print(f"[{idx}] id={tid} DOCUMENT : pas encore géré", file=sys.stderr)
                     res = refused
-                entry = {"id": tid, "question": question, "lang": lang_of(question), **res}
+                entry = {"id": tid, "question": question, "lang": ent_lang, **res}
                 dropped, _ = validate_entry(entry, con)
                 for txt in dropped:
                     print(f"[{idx}] id={tid} DROP {txt[:70]!r}", file=sys.stderr)

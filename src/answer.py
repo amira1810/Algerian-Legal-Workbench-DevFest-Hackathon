@@ -15,7 +15,7 @@ import argparse, json, os, re, sqlite3, sys
 
 from scraping.parse import norm
 from src.llm import chat
-from src.validate import norm_nows
+from src.validate import norm_nows, norm_quotes
 
 SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
 1. Si la reponse n est pas dans les passages : "refused": true et "citations": [].
@@ -82,9 +82,10 @@ def answer(question, passages):
         txt = (c.get("text") or "").strip().strip('"«»“”') if isinstance(c, dict) else ""
         if len(txt) < 5:
             continue
-        ntxt = norm(txt, lang)                       # normalise espaces / sauts de ligne
-        p = next((p for p in passages if ntxt and ntxt in norm(p["text"], lang)), None)
-        if p is None:                                # repli : ignorer les blancs des deux côtés
+        ntxt = norm(norm_quotes(txt), lang)          # guillemets unifiés + normalisation
+        p = next((p for p in passages
+                  if ntxt and ntxt in norm(norm_quotes(p["text"]), lang)), None)
+        if p is None:                                # repli : blancs + guillemets unifiés
             nws = norm_nows(txt, lang)
             p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
         if p is None:
