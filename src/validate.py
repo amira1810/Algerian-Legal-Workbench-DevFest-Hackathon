@@ -35,6 +35,12 @@ def norm_nows(text, lang="AR") -> str:
     return re.sub(r"\s+", "", norm(text, lang))
 
 
+def citation_matches(text, passage_norm, lang="AR") -> bool:
+    """True si la citation (blancs ignorés) est une sous-chaîne de passage.norm."""
+    n = norm_nows(text, lang)
+    return bool(n) and n in norm_nows(passage_norm, lang)
+
+
 # Même suppression côté SQL sur passage.norm : espace, \t, \n, \r, \f, \v et
 # NBSP char(160) que l'extraction PDF insère.
 _NORM_NOWS_SQL = (
