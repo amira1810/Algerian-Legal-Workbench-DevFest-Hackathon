@@ -94,4 +94,7 @@ def draft_route(body: DraftBody):
     if draft is None:
         raise HTTPException(status_code=501,
                             detail="src.draft.draft indisponible sur cette branche")
-    return {"markdown": draft(body.type, body.objet)}
+    res = draft(body.type, body.objet)          # {answer, refused, citations, passages}
+    return {"markdown": res.get("answer", ""),
+            "refused": bool(res.get("refused", True)),
+            "citations": res.get("citations", [])}
