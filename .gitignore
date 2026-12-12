@@ -7,4 +7,4 @@ answers_demo.json
 draft_demo.json
 fixtures/
 answers*.json
-.pytest_cache/
+/draft_demo.json
