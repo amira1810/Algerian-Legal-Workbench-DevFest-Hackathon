@@ -86,6 +86,13 @@ python scraping/parse.py --pdf data/pdf --db data/jo.db
 python scripts/collection_report.py         # manifest + coverage evidence
 ```
 
+## Demo document (fictional)
+
+`samples/contrat_fictif.pdf` (also `.docx` and `.txt`) is a fictional CDI with
+four deliberate violations (9-month probation, 45 h/week, waiver of paid leave,
+waiver of severance). Upload it in **Vérifier** to see the live CHECK workflow;
+see `samples/README.md`.
+
 ## Install
 
 ```bash
