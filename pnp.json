@@ -1,0 +1,717 @@
+[
+  {
+    "id": "q01",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q02",
+    "answer": "يتعين على الحزب السياسي المعتمد إدراج كافة المعطيات المتعلقة بمسؤوله أو بالشخص الذي يفوضه لاستخدام المنصة، لا سيما رقم التعريف الوطني الوحيد، وتاريخ ومكان الميلاد، واسم الأب، واسم ولقب الأم، وعنوان الإقامة، والمهنة، ورقم التسجيل في القائمة الانتخابية البلدية، وتسمية الحزب السياسي، ورقم الهاتف، والبريد الإلكتروني، وكلمة المرور. وتقوم المصالح المختصة للوزارة المكلفة بالداخلية بتفعيل هذا الحساب.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-317",
+        "article": "المادة 5"
+      }
+    ],
+    "passages": [
+      "A2026069-T13-A005-1"
+    ]
+  },
+  {
+    "id": "q03",
+    "answer": "يعاقب بغرامة من مائتي ألف دينار (200.000 دج) إلى خمسمائة ألف دينار (500.000 دج)، كل شخص ينشئ صحيفة إلكترونية دون القيام بإجراءات التصريح المنصوص عليها في أحكام هذا القانون. كما تعاقب بغرامة من مائة ألف دينار (100.000 دج) إلى خمسمائة ألف دينار (500.000 دج) مؤسسة الطبع التي تطبع نشريات دورية والمستضيف الذي يستضيف صحيفة إلكترونية في غياب التصريح.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 32-91",
+        "article": "المادة 74"
+      },
+      {
+        "text": "Loi n° 32-91",
+        "article": "المادة 76"
+      }
+    ],
+    "passages": [
+      "A2023077-T03-A074-1",
+      "A2023077-T03-A076-1"
+    ]
+  },
+  {
+    "id": "q04",
+    "answer": "Le recours contre les décisions du directeur général de l'office de promotion et de gestion immobilière doit être formulé auprès de la commission de recours de la direction chargée du logement de wilaya. Ce recours doit être introduit dans un délai d'un (1) mois, à compter de la date de réception de la notification.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 25-135",
+        "article": "Art. 4"
+      }
+    ],
+    "passages": [
+      "F2025028-T01-A004-4"
+    ]
+  },
+  {
+    "id": "q05",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q06",
+    "answer": "يمكن للمترشح تقديم طعن أمام اللجنة الجهوية للتأهيل في أجل ثمانية (8) أيام، ابتداء من تاريخ تبليغه بقرار رفض التأهيل الجامعي، وتفصل اللجنة في الطعن في أجل خمسة عشر (15) يوما، ابتداء من تاريخ تقديم الطعن.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 12-05",
+        "article": "المادة 11"
+      }
+    ],
+    "passages": [
+      "A2021008-T04-A011-1"
+    ]
+  },
+  {
+    "id": "q07",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q08",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q09",
+    "answer": "كانت مديرية التعليم القرآني والمسابقات القرآنية بوزارة الشؤون الدينية والأوقاف تضم ثلاث مديريات فرعية وهي: المديرية الفرعية للتعليم القرآني وترقية هياكله، والمديرية الفرعية للمسابقات القرآنية، والمديرية الفرعية للإقراء والتعليم القرآني عن بعد.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Arrêté interministériel",
+        "article": "المادة الأولى"
+      }
+    ],
+    "passages": [
+      "A2026079-T14-A001-1"
+    ]
+  },
+  {
+    "id": "q10",
+    "answer": "يمنح المعني أجلا قدره ثلاثون (30) يوما لتقديم ملاحظاته المكتوبة يسري من تاريخ انتهاء مدة الإنذار الذي بقي دون جدوى، ويمكن تقديم هذه الملاحظات بكل الطرق القانونية، بما في ذلك وسائل الاتصال الإلكترونية.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 26-01",
+        "article": "المادة 4"
+      }
+    ],
+    "passages": [
+      "A2026014-T01-A004-1"
+    ]
+  },
+  {
+    "id": "q11",
+    "answer": "يجب على الشركة إبلاغ اللجنة وشركة تسيير بورصة القيم عن وضع نظام الحضور والتصويت عن بعد قبل ثلاثة (03) أيام تقويمية على الأقل من انعقاد الجمعية العامة للمساهمين. هذا النظام هو رقم 25 المؤرخ في 22 جانفي سنة 2025، وقد صدر تطبيقا لأحكام المادة 481 من القانون رقم 24-08 المؤرخ في 24 نوفمبر سنة 2024 والمتضمن قانون المالية لسنة 2025.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Arrêté",
+        "article": "المادة 8"
+      },
+      {
+        "text": "Arrêté",
+        "article": "المادة 2"
+      }
+    ],
+    "passages": [
+      "A2025041-T52-A008-1",
+      "A2025041-T52-A002-1",
+      "A2025041-T52-A002-2"
+    ]
+  },
+  {
+    "id": "q12",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q13",
+    "answer": "La gestion, le contrôle et l'élimination des déchets reposent désormais sur les principes de l'éco-conception et de la responsabilité élargie des producteurs. La hiérarchie des modes de traitement des déchets s'applique selon l'ordre de priorité suivant : la préparation à la réutilisation, la réutilisation, la réparation, la valorisation et l'élimination.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-02",
+        "article": "Art. 2"
+      }
+    ],
+    "passages": [
+      "F2025012-T02-A002-1"
+    ]
+  },
+  {
+    "id": "q14",
+    "answer": "L'installation d'équipements sur 40 % d'une plage n'est pas permise car la superficie de l'exploitation ne saurait excéder 30 % de la superficie totale de la plage. La convention de concession est signée par le wali, territorialement compétent.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-07",
+        "article": "Art. 2"
+      }
+    ],
+    "passages": [
+      "F2025047-T03-A002-2"
+    ]
+  },
+  {
+    "id": "q15",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q16",
+    "answer": "Le règlement de l'amende peut s'effectuer dans les (30) jours suivant la constatation de l'infraction.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 05-01",
+        "article": "Art. 561"
+      }
+    ],
+    "passages": [
+      "F2025054-T03-A561-1"
+    ]
+  },
+  {
+    "id": "q17",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q18",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q19",
+    "answer": "يمكن للمرأة الموظفة المنتمية لأسلاك أساتذة التعليم الاستفادة من معاش التقاعد قبل سن الخمس والخمسين (55) سنة، مع تخفيض السن القانونية للتقاعد بثلاث (3) سنوات. ويجب تقديم طلب الإحالة على التقاعد قبل شهرين (2)، على الأقل، من تاريخ الإحالة على التقاعد المرتقب.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-09",
+        "article": "المادة 2"
+      },
+      {
+        "text": "Décret exécutif n° 02-701",
+        "article": "المادة 7"
+      }
+    ],
+    "passages": [
+      "A2025047-T05-A002-1",
+      "A2020027-T04-A007-1"
+    ]
+  },
+  {
+    "id": "q20",
+    "answer": "Le déclarant s'engage à mettre à jour les données du bénéficiaire effectif en cas de modification dans les délais fixés.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-151",
+        "article": "Art. 30"
+      }
+    ],
+    "passages": [
+      "F2026032-T01-A030-30"
+    ]
+  },
+  {
+    "id": "q21",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q22",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q23",
+    "answer": "يجب القيام بقياس تركيز الرصاص في الهواء المحيط في أماكن العمل وأي مكان آخر يشغله العمال، على الأقل، مرتين (2) في السنة.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-143",
+        "article": "المادة 9"
+      }
+    ],
+    "passages": [
+      "A2026028-T03-A009-1"
+    ]
+  },
+  {
+    "id": "q24",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q25",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q26",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q27",
+    "answer": "لا، لا يمكنه الاستفادة من المنحة الجزافية للتضامن لأن شروط الاستفادة تقتضي ألا يتوفر الطالب و/أو زوجه على أي دخل مهما تكن طبيعته.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 24-325",
+        "article": "المادة 5"
+      }
+    ],
+    "passages": [
+      "A2024068-T15-A005-1"
+    ]
+  },
+  {
+    "id": "q28",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q29",
+    "answer": "تستحق الضرائب والحقوق والرسوم التي يشملها الإجراء الاستثنائي إلى غاية 31 ديسمبر سنة 2025.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Arrêté",
+        "article": "المادة 2"
+      }
+    ],
+    "passages": [
+      "A2026019-T15-A002-1"
+    ]
+  },
+  {
+    "id": "q30",
+    "answer": "La direction du suivi des opérations et des contentieux électoraux est chargée de la préparation, de l'organisation et du suivi de l'exercice de la Cour constitutionnelle de ses prérogatives dans le cadre du contrôle des élections présidentielles, législatives, du référendum et des conflits électoraux en résultant.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décision",
+        "article": "Art. 8"
+      }
+    ],
+    "passages": [
+      "F2022025-T42-A008-1"
+    ]
+  },
+  {
+    "id": "q31",
+    "answer": "نعم، يتضمن الدفتر العقاري في حال إعداده في الشكل الإلكتروني المعطيات البيانية المتعلقة بالعقار، وذلك وفقاً للمادة 18 من الأمر رقم 75-74 المعدلة والمتممة بموجب المادة 165 من القانون رقم 20-16.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 20-16",
+        "article": "المادة 165"
+      }
+    ],
+    "passages": [
+      "A2024084-T03-A165-1"
+    ]
+  },
+  {
+    "id": "q32",
+    "answer": "Non, ce n'est pas exact car si l'accouchement a lieu avant la date présumée, la période d'indemnisation de cent cinquante (150) jours n'est pas réduite.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-08",
+        "article": "Article 1er"
+      }
+    ],
+    "passages": [
+      "F2025047-T04-A001-2"
+    ]
+  },
+  {
+    "id": "q33",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q34",
+    "answer": "La désignation des espaces de dépôt vers lesquels sont conduites les marchandises à l'expiration du délai de séjour est effectuée d'une manière automatique par le système d'information des douanes. Le transfert doit être exécuté dès l'édition des ordres de transfert par ce même système d'information des douanes.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-17",
+        "article": "Art. 123"
+      }
+    ],
+    "passages": [
+      "F2025088-T02-A123-1"
+    ]
+  },
+  {
+    "id": "q35",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q36",
+    "answer": "آخر يوم لتقديم التظلم هو 2 أبريل 2026، ويبت الوزير المكلف بالتضامن الوطني في الطعن في أجل لا يتعدى ثلاثين (30) يوما.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 25-236",
+        "article": "المادة 14"
+      }
+    ],
+    "passages": [
+      "A2025061-T04-A014-1"
+    ]
+  },
+  {
+    "id": "q37",
+    "answer": "L'autorisation d'exercice de la profession d'armurier relative aux armes, éléments d'arme, munitions et éléments de munition de la 5ème catégorie est délivrée après accord du ministre de la défense nationale.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-92",
+        "article": "Article 1er"
+      }
+    ],
+    "passages": [
+      "F2026012-T01-A001-1"
+    ]
+  },
+  {
+    "id": "q38",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q39",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q40",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q41",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q42",
+    "answer": "La récompense financière pour le meilleur « Projet innovant » est de trois millions de dinars (3.000.000 DA).",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret présidentiel n° 26-264",
+        "article": "Article 1er"
+      }
+    ],
+    "passages": [
+      "F2026060-T01-A001-1"
+    ]
+  },
+  {
+    "id": "q43",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q44",
+    "answer": "Vous aurez accompli la durée minimale d'engagement pour pouvoir vous retirer après cinq (5) années.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 24-07",
+        "article": "Art. 27"
+      }
+    ],
+    "passages": [
+      "F2025049-T02-A027-1"
+    ]
+  },
+  {
+    "id": "q45",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q46",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q47",
+    "answer": "La taxe spécifique applicable à l'acquisition des skis nautiques (jet skis) avec moteur est fixée à 400.000 DA.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-17",
+        "article": "Art. 107"
+      }
+    ],
+    "passages": [
+      "F2025088-T02-A107-1"
+    ]
+  },
+  {
+    "id": "q48",
+    "answer": "Non, tout générateur et/ou détenteur de déchets doit assurer ou faire assurer la valorisation des déchets engendrés par les matières qu'il importe et/ou commercialise par des éco-organismes.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-02",
+        "article": "Art. 4"
+      }
+    ],
+    "passages": [
+      "F2025012-T02-A004-1"
+    ]
+  },
+  {
+    "id": "q49",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "q50",
+    "answer": "يضمن التأطير البيداغوجي في الثانوية المتخصصة والأقسام المتخصصة أساتذة ينتمون إلى الرتب الآتية: رتبة أستاذ مميز في التعليم الثانوي، ورتبة أستاذ التعليم الثانوي قسم ثان، ورتبة أستاذ التعليم الثانوي قسم أول.",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-70",
+        "article": "المادة 4"
+      }
+    ],
+    "passages": [
+      "A2026007-T01-A004-1"
+    ]
+  },
+  {
+    "id": "d01",
+    "answer": "## Manquant\n- **Loi n° 23-12, Art. 96** (page 16)\n  **Exigence :** commission d'ouverture des plis et d'évaluation des offres\n  > Dans le cadre du contrôle interne, le service contractant constitue une ou plusieurs commissions permanentes, dénommée « commission d'ouverture des plis et d'évaluation des offres ».\n  Le document mentionne le dépôt et l'ouverture des plis, mais ne prévoit pas la constitution de la commission permanente d'ouverture et d'évaluation requise.\n  **Correctif :** Ajouter une clause stipulant que l'ouverture et l'évaluation des offres seront effectuées par la commission d'ouverture des plis et d'évaluation des offres conformément à l'article 96 de la loi 23-12.\n  [source](https://www.joradp.dz/FTP/jo-francais/2023/F2023051.pdf#page=16)\n- **Loi n° 23-12, Art. 54** (page 12)\n  **Exigence :** interdiction de négociation\n  > Aucune négociation n’est autorisée avec les soumissionnaires dans la procédure d’appel d’offres.\n  Le document ne mentionne pas l'interdiction de négocier avec les soumissionnaires durant la procédure d'appel d'offres.\n  **Correctif :** Insérer une mention précisant qu'aucune négociation n'est autorisée avec les soumissionnaires, conformément à l'article 54 de la loi 23-12.\n  [source](https://www.joradp.dz/FTP/jo-francais/2023/F2023051.pdf#page=12)\n## Contraire\n- **Loi n° 23-12, Art. 38** (page 10)\n  > au soumissionnaire présentant l’offre jugée économiquement la plus avantageuse sur la base de critères de choix objectifs, établis préalablement au lancement de la procédure.\n  La clause prévoit que les critères d'évaluation et leur pondération seront arrêtés par la commission lors de sa première séance d'évaluation après l'ouverture des plis, alors que l'article impose qu'ils soient établis préalablement au lancement de la procédure.\n  **Correctif :** Préciser que les critères d'évaluation et leur pondération sont fixés dans le cahier des charges avant le lancement de l'appel d'offres.\n  [source](https://www.joradp.dz/FTP/jo-francais/2023/F2023051.pdf#page=10)",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 23-12",
+        "article": "Art. 38"
+      },
+      {
+        "text": "Loi n° 23-12",
+        "article": "Art. 96"
+      },
+      {
+        "text": "Loi n° 23-12",
+        "article": "Art. 54"
+      }
+    ],
+    "passages": [
+      "F2023051-T01-A038-1",
+      "F2023051-T01-A096-1",
+      "F2023051-T01-A054-1"
+    ]
+  },
+  {
+    "id": "d02",
+    "answer": "## ناقص\n- **Loi n° 22-32, المادة 11** (صفحة 6)\n  **المتطلب :** التصريح بالوجود لدى مصالح الضرائب المختصة إقليميا من أجل الحصول على رقم التعريف الضريبي في أجل ثلاثين (03) يوما\n  > التصريح بالوجود لدى مصالح الضرائب المختصة إقليميا من أجل الحصول على رقم التعريف الضريبي في أجل ثلاثين )03 ( يوما، ابتداء من تاريخ الحصول على بطاقة المقاول\n  Le document mentionne la possession de la carte de l'auto-entrepreneur mais ne prévoit pas l'obligation de déclaration d'existence auprès des services fiscaux pour obtenir le NIF dans le délai de 30 jours.\n  **التصحيح :** Ajouter une clause stipulant que le fournisseur s'engage à effectuer sa déclaration d'existence auprès des services fiscaux compétents pour obtenir son numéro d'identification fiscale (NIF) dans un délai de 30 jours à compter de la date d'obtention de sa carte d'auto-entrepreneur.\n  [المصدر](https://www.joradp.dz/FTP/jo-arabe/2022/A2022085.pdf#page=6)\n- **Loi n° 22-32, المادة 11** (صفحة 6)\n  **المتطلب :** إيداع لدى المؤسسة شهادة إدارية سنويا مسلمة من مصلحة إدارة الضرائب تتضمن رقم الأعمال السنوي المحقق\n  > إيداع لدى المؤسسة شهادة إدارية سنويا مسلمة من مصلحة إدارة الضرائب تتضمن رقم الأعمال السنوي المحقق حسب النموذج المحدد من طرف المديرية العامة للضرائب\n  Le document ne mentionne pas l'obligation de déposer annuellement une attestation administrative du chiffre d'affaires auprès de l'institution.\n  **التصحيح :** Ajouter une obligation pour le fournisseur de déposer annuellement auprès de l'institution concernée une attestation administrative délivrée par l'administration fiscale indiquant le chiffre d'affaires annuel réalisé.\n  [المصدر](https://www.joradp.dz/FTP/jo-arabe/2022/A2022085.pdf#page=6)\n- **Loi n° 22-32, المادة 11** (صفحة 6)\n  **المتطلب :** التصريح لدى المصالح الجبائية برقم الأعمال وتسديد المستحقات ذات الصلة\n  > التصريح لدى المصالح الجبائية برقم الأعمال وتسديد المستحقات ذات الصلة طبقا للتشريع والتنظيم الجبائيين المعمول بهما\n  Le document ne mentionne pas l'obligation de déclarer le chiffre d'affaires et de payer les taxes correspondantes aux services fiscaux.\n  **التصحيح :** Ajouter une clause confirmant que le fournisseur s'engage à déclarer son chiffre d'affaires et à acquitter les obligations fiscales correspondantes conformément à la législation fiscale en vigueur.\n  [المصدر](https://www.joradp.dz/FTP/jo-arabe/2022/A2022085.pdf#page=6)\n## مخالف\n- **Décret exécutif n° 25-170, المادة 2** (صفحة 7)\n  > لا تتجاوز قيمتها مليونا وثمانمائة ألف دينار )1.800.000دج( لكل تنقل، في حدود تنقلين اثنين )2 ( في الشهر.\n  La clause prévoit 3 déplacements par mois et un plafond de 2.500.000 DZD par déplacement, alors que l'article limite l'activité d'importation miniature à 2 déplacements par mois et un plafond de 1.800.000 DZD par déplacement.\n  **التصحيح :** Modifier la clause pour limiter le nombre de déplacements à deux (2) par mois et plafonner la valeur des marchandises à 1.800.000 DZD par déplacement.\n  [المصدر](https://www.joradp.dz/FTP/jo-arabe/2025/A2025040.pdf#page=7)\n- **Décret exécutif n° 25-170, المادة 6** (صفحة 8)\n  > يجب أن تفوق مدة الصلاحية المتبقية للمواد المستوردة، عند تاريخ الاستيراد، نصف مدة الصلاحية الإجمالية المحددة للاستهلاك.\n  La clause prévoit une durée de validité restante minimale d'un tiers (1/3), alors que l'article impose qu'elle soit supérieure à la moitié (1/2) de la durée totale.\n  **التصحيح :** Modifier le seuil de validité restante pour qu'il soit supérieur à la moitié (1/2) de la durée de validité totale au lieu d'un tiers (1/3).\n  [المصدر](https://www.joradp.dz/FTP/jo-arabe/2025/A2025040.pdf#page=8)",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 25-170",
+        "article": "المادة 2"
+      },
+      {
+        "text": "Décret exécutif n° 25-170",
+        "article": "المادة 6"
+      },
+      {
+        "text": "Loi n° 22-32",
+        "article": "المادة 11"
+      }
+    ],
+    "passages": [
+      "A2025040-T04-A002-1",
+      "A2025040-T04-A006-1",
+      "A2022085-T02-A011-1"
+    ]
+  },
+  {
+    "id": "b01",
+    "answer": "## Article 1 : Conditions d'éligibilité\nEst considérée comme « Scale-up », toute société de droit algérien respectant les critères suivants :\n- « le modèle d’affaires de la société doit s’appuyer sur des produits, services ou un business model innovant » ;\n- « une augmentation du chiffre d’affaires au taux de 20 %, au moins, durant les trois (3) dernières années » ;\n- « l’affectation d’un taux de 3%, au moins, des revenus ou du capital de la société à l’investissement dans la recherche et le développement ».\n\n## Article 2 : Pièces justificatives\nLa demande doit être accompagnée des documents suivants :\n- « une copie de son registre du commerce et de son numéro d’identification fiscale » ;\n- « une copie de ses statuts » ;\n- « une présentation détaillée du produit/service et de ses aspects innovants » ;\n- « les curriculum vitæ de ses fondateurs » ;\n- « une présentation vidéo détaillée de la croissance de la société d’une durée de 3 minutes » ;\n- « tout document de propriété intellectuelle et/ou toute distinction ou récompense obtenue et/ou toute preuve de son expansion internationale, notamment à travers des opérations d’exportation ou d’ouverture de filiales, le cas échéant ».\n\n## Article 3 : Procédure de dépôt\n« La société souhaitant obtenir le label « Scale-up » est tenue de présenter une demande, via le portail électronique national des start-up ».\n\n## Article 4 : Délais de réponse et gestion des dossiers incomplets\n- Délai de réponse : « Une réponse est apportée pour toute demande d’obtention du label « Scale-up », dans un délai maximal de trente (30) jours, à compter de la date du dépôt de la demande ».\n- Dossiers incomplets : « Tout retard dans la fourniture d'une partie des documents exigés suspendra ce délai. Le postulant est tenu de transmettre les documents manquants, dans un délai de quinze (15) jours, à compter de la notification qui lui est faite par le comité national, sous peine de rejet de sa demande ».\n\n## Article 5 : Durée de validité et renouvellement\n- Durée : « Le label « Scale-up » est octroyé à la société pour une durée de quatre (4) ans, renouvelable ».\n- Modalités de renouvellement : « La société ayant obtenu le label « Scale-up » et souhaitant renouveler ce label, doit soumettre une demande, via le portail électronique national des start-up. Le renouvellement est accordé par le comité national selon les conditions et les modalités prévues par les dispositions du présent décret ».",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 20-254",
+        "article": "Art. 7"
+      }
+    ],
+    "passages": [
+      "F2025081-T01-A007-1",
+      "F2025081-T01-A007-2",
+      "F2025081-T01-A007-3"
+    ]
+  },
+  {
+    "id": "b02",
+    "answer": "## مذكرة إلى مسير شركة «الهضاب للصناعات الغذائية»\n\nبناءً على طلبكم بخصوص الالتزامات المترتبة على تسجيل مشروع مصنع تعليب الخضر لدى الشباك الوحيد والاستفادة من مزايا الاستثمار، نوضح لكم القواعد القانونية السارية كما يلي:\n\n## المادة 1: أجل إنجاز المشروع ونقطة بداية سريانه\nيتعهد المستفيد من منح الامتياز بإنجاز مشروعه الاستثماري ووضعه حيز الاستغلال في أجل محدد، ويكون ذلك \"ابتداء من تاريخ الحصول على رخصة البناء\" (المرسوم التنفيذي رقم 26-154، المادة 21).\n\n## المادة 2: شروط وإجراءات تمديد أجل الإنجاز\nيمكن تمديد آجال الإنجاز وفق الحالات التالية:\n- في حالة القوة القاهرة: \"يمكن تمديد آجال إنطلاق وتنفيذ إنجاز الأشغال المحددة في دفتر الشروط هذا، إذا كان عدم احترامها ناجما عن قوة قاهرة بنفس المدة التي استحال خلالها على المستفيد من الامتياز تنفيذ التزاماته\" (المرسوم التنفيذي رقم 26-154، المادة 21).\n- في حالة تجاوز نسبة إنجاز معينة: \"يمكن تمديد آجال إنجاز المشروع الاستثماري لمدة اثني عشر (12) شهرا قابلة للتجديد، بصفة استثنائية مرة واحدة لنفس المدة، إذا تجاوز إنجاز مشروع الاستثمار نسبة الإنجاز المحددة في التنظيم الساري المفعول المتعلق بالاستثمار\" (المرسوم التنفيذي رقم 26-154، المادة 21).\n- ملاحظة: \"لا يمكن، بأي حال من الأحوال، اعتبار صعوبات التمويل سببا قاهرا\" (المرسوم التنفيذي رقم 26-154، المادة 21).\n\n## المادة 3: القواعد المتعلقة بالتنازل عن التجهيزات أو تحويلها\n[يلزم التحقق]\n\n## المادة 4: الجزاءات المترتبة على عدم احترام الالتزامات الاستثمارية\nفي حالة انقضاء آجال الإنجاز وآجال إيداع طلب التمديد دون الشروع في إجراء إعداد محضر معاينة الدخول في الاستغلال، فإن ذلك يؤدي إلى أن \"تقوم الوكالة بإلغاء المزايا المستهلكة\" (المرسوم التنفيذي رقم 22-992، المادة 71).",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 26-154",
+        "article": "المادة 21"
+      },
+      {
+        "text": "Décret exécutif n° 22-992",
+        "article": "المادة 11"
+      }
+    ],
+    "passages": [
+      "A2026031-T05-A021-1",
+      "A2022060-T06-A011-2"
+    ]
+  },
+  {
+    "id": "d03",
+    "answer": "## Manquant\n- **Décret exécutif n° 24-241, Art. 38** (page 25)\n  **Exigence :** vérification en permanence et continue de la possession de fonds appartenant à des personnes ou entités figurant sur la liste\n  > Les chargés d'exécution doivent vérifier en permanence et de manière continue s'ils sont en possession de fonds appartenant à des personnes ou à des entités figurant sur la liste.\n  Le document ne mentionne aucune procédure de vérification de fonds par rapport à une liste de sanctions ou de gel.\n  **Correctif :** Ajouter une procédure obligeant les chargés d'exécution à vérifier en permanence et de manière continue la possession de fonds appartenant à des entités figurant sur la liste officielle.\n  [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024050.pdf#page=25)\n- **Décret exécutif n° 24-241, Art. 38** (page 25)\n  **Exigence :** vérification dans les bases de données clients et transactions des personnes ou entités figurant sur la liste publiée sur le site officiel de la commission et/ou celui de l’organe spécialisé\n  > Les assujettis sont tenus de vérifier en permanence dans leurs bases de données clients et transactions afin de déterminer si des personnes ou des entités figurant sur la liste publiée sur le site officiel de la commission et/ou celui de l’organe spécialisé font partie de leurs clients.\n  Le document ne prévoit pas de vérification des bases de données clients par rapport aux listes de la commission ou de l'organe spécialisé.\n  **Correctif :** Insérer une obligation de vérification permanente des bases de données clients et transactions via les sites officiels de la commission et de l'organe spécialisé.\n  [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024050.pdf#page=25)\n- **Décret exécutif n° 24-241, Art. 38** (page 25)\n  **Exigence :** recherche des noms des clients potentiels, des bénéficiaires effectifs, et des personnes/entités ayant une relation directe ou indirecte\n  > Les assujettis sont également tenus de rechercher les noms des clients potentiels, les noms des bénéficiaires effectifs, ainsi que les noms des personnes et des entités qui ont une relation directe ou indirecte avec eux.\n  Le document ne mentionne pas la recherche des bénéficiaires effectifs ou des relations directes/indirectes des clients.\n  **Correctif :** Ajouter l'obligation de rechercher l'identité des clients potentiels, des bénéficiaires effectifs et des entités liées.\n  [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024050.pdf#page=25)\n- **Décret exécutif n° 24-241, Art. 38** (page 25)\n  **Exigence :** application immédiate des procédures de gel et/ou de saisie et communication sans délai à la commission, l’organe spécialisé et aux autorités de régulation\n  > Dans le cas où la vérification des fichiers des clients et des transactions révèle un examen positif, les procédures de gel et/ou de saisie sont appliquées immédiatement, sans délai et sans préavis, sous réserve des droits des tiers de bonne foi et sont communiquées immédiatement, sans délai et sans préavis à la commission, à l’organe spécialisé et aux autorités de régulation, de contrôle et/ou de surveillance.\n  Le document ne prévoit aucune mesure de gel ou de saisie immédiate en cas de résultat positif lors des vérifications.\n  **Correctif :** Prévoir l'application immédiate et sans préavis des procédures de gel/saisie et leur communication instantanée aux autorités compétentes (commission, organe spécialisé, régulateurs).\n  [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024050.pdf#page=25)\n- **Loi n° 24-02, Art. 16** (page 6)\n  **Exigence :** assistance aux autorités en charge de la perquisition pour la collecte et/ou l'enregistrement des données relatives aux infractions\n  > Les fournisseurs de services sont tenus de prêter leur assistance aux autorités en charge de la perquisition pour la collecte et/ou l'enregistrement des données relatives aux infractions prévues par la présente loi et de mettre à leur disposition\n  Le document ne mentionne pas l'obligation d'assister les autorités judiciaires lors de perquisitions électroniques.\n  **Correctif :** Ajouter une clause stipulant que la société et ses prestataires prêteront assistance aux autorités judiciaires pour la collecte et l'enregistrement des données lors de perquisitions électroniques.\n  [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024015.pdf#page=6)\n- **Loi n° 23-22, Art. 12** (page 7)\n  **Exigence :** authentification des numéros de registres de commerce et d'identification fiscale des partenaires clients via les sites internet officiels\n  > de procéder, préalablement, à la conclusion de leurs opérations de ventes de produits et marchandises dans les conditions de gros, à l’authentification des numéros de registres de commerce de leurs partenaires clients via le site internet du centre national du registre de commerce, ainsi que leur numéro d’identification fiscale via le site d’immatriculation fiscale de la direction générale des impôts\n  Le document ne prévoit pas l'authentification obligatoire du registre de commerce et du NIF des clients via les portails officiels avant les ventes en gros.\n  **Correctif :** Intégrer l'obligation d'authentifier le registre de commerce (CNRC) et le NIF (DGI) des partenaires clients avant toute conclusion de vente en gros.\n  [source](https://www.joradp.dz/FTP/jo-francais/2023/F2023086.pdf#page=7)",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Décret exécutif n° 24-241",
+        "article": "Art. 38"
+      },
+      {
+        "text": "Loi n° 24-02",
+        "article": "Art. 16"
+      },
+      {
+        "text": "Loi n° 23-22",
+        "article": "Art. 12"
+      }
+    ],
+    "passages": [
+      "F2024050-T01-A038-1",
+      "F2024015-T01-A016-1",
+      "F2023086-T02-A012-2"
+    ]
+  },
+  {
+    "id": "d04",
+    "answer": "",
+    "refused": true,
+    "citations": [],
+    "passages": []
+  },
+  {
+    "id": "b03",
+    "answer": "## Article 1 : Forme de l'acte et formalités de publicité\nLe contrat de wakf doit impérativement être établi devant un notaire, sous peine de nullité, car « le contrat wakf est nul [...] si le contrat wakf n’est pas établi auprès d’un notaire » (Art. 53). S'agissant d'un bien immeuble, l'acte doit être « soumis aux formalités de l’enregistrement et de la publicité foncière » (Art. 30).\n\n## Article 2 : Procédure d'information et de contrôle de l'autorité chargée des wakfs\n[À VÉRIFIER]\n\n## Article 3 : Conditions de modification des clauses du wakf\nPour conserver la possibilité de modifier le wakf, le constituant doit le prévoir expressément, dans la mesure où l'échange ou le remplacement du bien est possible si « le constituant doit s’en exprimer explicitement tenant compte de l’intérêt charaïque » (Art. 36).\n\n## Article 4 : Validité et limitation du nombre de générations\nLe projet de wakf privé au profit des enfants et descendants est juridiquement possible, le wakf privé étant défini comme un « wakf créé par le constituant au profit de ses ascendants, garçons et filles, ou pour une ou plusieurs personne(s) qu’il désigne » (Art. 8). Concernant la limitation spécifique à six générations, [À VÉRIFIER].",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Loi n° 25-06",
+        "article": "Art. 53"
+      },
+      {
+        "text": "Loi n° 25-06",
+        "article": "Art. 30"
+      },
+      {
+        "text": "Loi n° 25-06",
+        "article": "Art. 36"
+      },
+      {
+        "text": "Loi n° 25-06",
+        "article": "Art. 8"
+      }
+    ],
+    "passages": [
+      "F2025047-T02-A053-1",
+      "F2025047-T02-A030-1",
+      "F2025047-T02-A036-1",
+      "F2025047-T02-A008-1"
+    ]
+  },
+  {
+    "id": "b04",
+    "answer": "## مذكرة قانونية\n\n**إلى: مسير وكالة «دار السكن»**\n**الموضوع: التزامات الوقاية من تبييض الأموال والتعامل بالعملات المشفرة**\n\nبناءً على طلبكم، نورد إليكم الإجابات القانونية التالية وفقاً للتشريع الجزائري الساري المفعول:\n\n## المادة 1: خضوع الوكالة لالتزامات الوقاية من تبييض الأموال\nتخضع وكالتكم العقارية لتدابير الوقاية ومكافحة تبييض الأموال وتمويل الإرهاب وتمويل انتشار أسلحة الدمار الشامل، حيث تم تعريف \"الخاضعون\" في هذا الإطار بأنهم \"الأعوان العقاريون\" [1].\n\n## المادة 2: قانونية الدفع بالعملات المشفرة\n[يلزم التحقق]\n\n## المادة 3: إجراءات العناية الواجبة تجاه الأشخاص المعنوية والأشخاص المعرضين سياسياً\nتتضمن تدابير العناية الواجبة التي تصدرها سلطات الضبط أو الرقابة أو الإشراف ما يلي:\n- \"تحديد المستفيد الحقيقي من الأشخاص المعنوية\" [8].\n- \"تحديد الأشخاص المعرضين سياسيا وأفراد عائلاتهم والأشخاص المقربين منهم\" [8].\n\n## المادة 4: التزامات مسك سجل المستفيد الحقيقي وتحيينه والاحتفاظ به\nيجب على الوكالة، بصفتها شخصاً معنوياً خاضعاً للقانون الجزائري، الالتزام بما يلي:\n- \"القيام بالتصريح بالمستفيد الحقيقي ضمن الآجال المنصوص عليها في التنظيم الساري المفعول\" [9].\n- \"أن يمسك سجلا خاصا ومحينا باستمرار بالمعلومات المطلوبة عن المستفيدين الحقيقيين وأن تكون هذه المعلومات مطابقة لتلك المصرح بها\" [9].\n- \"الاحتفاظ بسجل المعلومات المطلوبة عن المستفيد الحقيقي لمدة لا تقل عن خمس (5) سنوات من تاريخ انقضاء الشخص المعنوي\" [9].",
+    "refused": false,
+    "citations": [
+      {
+        "text": "Arrêté",
+        "article": "المادة 2"
+      },
+      {
+        "text": "Décret exécutif n° 32-034",
+        "article": "المادة 3"
+      },
+      {
+        "text": "Loi n° 25-10",
+        "article": "المادة 7"
+      }
+    ],
+    "passages": [
+      "A2025038-T18-A002-3",
+      "A2023076-T07-A003-1",
+      "A2025048-T03-A007-2"
+    ]
+  }
+]
