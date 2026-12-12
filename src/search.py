@@ -54,6 +54,7 @@ JOIN issue   i ON i.id = t.issue_id
 WHERE passage_fts MATCH :q
   AND (:lang IS NULL OR i.lang = :lang)
   AND (:include_preambles = 1 OR a.kind <> 'preambule')
+  AND (:include_annexes = 1 OR a.kind <> 'annexe')
 ORDER BY bm25(passage_fts) ASC
 LIMIT :k
 """
@@ -89,9 +90,13 @@ def build_match(query: str, lang: str | None) -> str | None:
 
 
 def search(query: str, top_k: int = 10, lang: str | None = None,
-           include_preambles: bool = False, min_score: float | None = None,
-           db: str = DEFAULT_DB) -> list[dict]:
+           include_preambles: bool = False, include_annexes: bool = False,
+           min_score: float | None = None, db: str = DEFAULT_DB) -> list[dict]:
     """Return up to `top_k` passages, best BM25 first. Never raises.
+
+    Only `kind = 'article'` passages are citable by default (CLAUDE.md rule):
+    preambules and annexes are excluded unless their flag is set. Annexes are
+    tariff tables and lists, not legal articles.
 
     `min_score` is an optional relevance gate: if the best bm25 score is worse
     (greater) than the floor, return [] — FTS5 bm25 is negative, more-negative
@@ -110,7 +115,8 @@ def search(query: str, top_k: int = 10, lang: str | None = None,
             rows = con.execute(
                 _SQL,
                 {"q": match, "lang": lang, "k": int(top_k),
-                 "include_preambles": 1 if include_preambles else 0},
+                 "include_preambles": 1 if include_preambles else 0,
+                 "include_annexes": 1 if include_annexes else 0},
             ).fetchall()
         finally:
             con.close()
@@ -131,7 +137,8 @@ def search(query: str, top_k: int = 10, lang: str | None = None,
             }
             for r in rows
         ]
-    except Exception:
+    except Exception as e:                      # jamais d'exception, mais on trace l'erreur
+        print(f"search: {type(e).__name__}: {e}", file=sys.stderr)
         return []
 
 
@@ -148,12 +155,15 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--include-preambles", action="store_true",
                     help="include kind='preambule' passages (never citable)")
+    ap.add_argument("--include-annexes", action="store_true",
+                    help="include kind='annexe' passages (tables/listes, never citable)")
     ap.add_argument("--min-score", type=float, default=None,
                     help="optional relevance gate: refuse if best bm25 > this floor")
     ap.add_argument("--db", default=DEFAULT_DB)
     a = ap.parse_args()
     results = search(a.query, top_k=a.top, lang=a.lang,
                      include_preambles=a.include_preambles,
+                     include_annexes=a.include_annexes,
                      min_score=a.min_score, db=a.db)
     print(json.dumps(results, ensure_ascii=False, indent=2))
     return 0

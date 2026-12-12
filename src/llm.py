@@ -13,11 +13,21 @@ If LLM is unset, it defaults to  openai:google/gemma-4-31B.
 The jury can point LLM at any model the chosen provider exposes, e.g.
     LLM=openai:<other-hosted-model>   or   LLM=ollama:<other-local-model>
 """
-import json, os, random, socket, sys, time, urllib.error, urllib.request
+import contextvars, json, os, random, socket, sys, time, urllib.error, urllib.request
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Per-request gateway mode (the UI selector), without changing the global .env.
+#   "cloud" -> LLM_CLOUD (fallback: LLM)
+#   "local" -> LLM_LOCAL (fallback: ollama:qwen3:4b)
+MODE = contextvars.ContextVar("llm_mode", default=None)
+
+
+def set_mode(mode):
+    """Set the provider mode for the current request (None = use LLM as-is)."""
+    MODE.set(mode if mode in ("cloud", "local") else None)
 
 DEFAULT_PROVIDER = "openai"
 DEFAULT_MODEL = "google/gemma-4-31B"
@@ -157,7 +167,13 @@ PROVIDERS = {"openai": _openai, "ollama": _ollama}
 
 
 def chat(system, user, temperature=0):
-    setting = os.environ.get("LLM") or DEFAULT
+    mode = MODE.get()
+    if mode == "local":
+        setting = os.environ.get("LLM_LOCAL") or "ollama:qwen3:4b"
+    elif mode == "cloud":
+        setting = os.environ.get("LLM_CLOUD") or os.environ.get("LLM") or DEFAULT
+    else:
+        setting = os.environ.get("LLM") or DEFAULT
     provider, _, model = setting.partition(":")
     provider, model = provider.strip(), model.strip() or DEFAULT_MODEL
     if provider not in PROVIDERS:
