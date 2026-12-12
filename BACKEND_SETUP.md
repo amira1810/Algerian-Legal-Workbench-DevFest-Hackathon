@@ -144,15 +144,52 @@ avec un message explicite.
 
 ## 5. La base `data/jo.db` (419 Mo, non versionnée)
 
-**A. La copier (recommandé, 2 min)** — demandez `jo.db` à l'équipe et placez-le dans
-`data/`. S'il a été copié pendant que le serveur tournait, copiez aussi `jo.db-wal` et
-`jo.db-shm`, ou repliez le journal :
+**A. La télécharger (recommandé, 2 min)** — la base n'est pas dans git : elle est
+publiée dans les **releases** du dépôt.
+
+1. Ouvrir
+   <https://github.com/amira1810/Algerian-Legal-Workbench-DevFest-Hackathon/releases>.
+2. Télécharger `jo.db` depuis la dernière release. Un lien **Google Drive** de secours
+   figure dans les notes de release ; si Drive affiche « impossible d'analyser ce
+   fichier », cliquez sur « Télécharger quand même ».
+3. Placer le fichier dans `data/jo.db` (à la racine du dépôt).
+4. Vérifier le téléchargement :
+
+```powershell
+Get-FileHash data\jo.db -Algorithm SHA256
+```
+
+Base **v1.0** (419 Mio, 439 345 152 octets) :
+
+```
+557665FD05F29AF56C00C684A5AF61FCDFBFE8F9813778DE92C77B2D7286D884C
+```
+
+Si le hash diffère, le fichier n'est pas celui de la release : retélécharger, ou lire le
+SHA-256 indiqué dans les notes de la release correspondante. Une base **reconstruite** a
+toujours un hash différent — ce n'est pas une erreur.
+
+En ligne de commande (remplacer l'URL par celle de l'asset ou du lien Drive direct) :
+
+```powershell
+Invoke-WebRequest -Uri "<URL_DU_FICHIER>" -OutFile data\jo.db
+```
+
+Si la release livre `jo.db.zip` :
+
+```powershell
+Expand-Archive data\jo.db.zip -DestinationPath data -Force
+```
+
+**B. La copier depuis un coéquipier (hors ligne)** — demandez `jo.db` et placez-le dans
+`data/`. Si le fichier a été copié pendant que le serveur tournait, copiez aussi
+`jo.db-wal` et `jo.db-shm`, ou repliez le journal une fois le serveur arrêté :
 
 ```powershell
 python -c "import sqlite3; c=sqlite3.connect('data/jo.db'); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()"
 ```
 
-**B. La reconstruire (plusieurs heures, réseau requis)**
+**C. La reconstruire (plusieurs heures, réseau requis)**
 
 ```powershell
 python create_db.py --force
@@ -164,14 +201,27 @@ python scripts/collection_report.py
 > `scrape_joradp.py` télécharge les PDF (plusieurs Go dans `data/pdf/`), `parse.py`
 > les découpe en passages et construit l'index FTS5.
 
-Contrôle attendu : **1 236 numéros** et **122 669 passages**.
+**Vérifier la base (quelle que soit la méthode retenue)**
 
 ```powershell
-python -c "import sqlite3; c=sqlite3.connect('data/jo.db'); print('issues', c.execute('select count(*) from issue').fetchone()[0]); print('passages', c.execute('select count(*) from passage').fetchone()[0])"
+python -c "import sqlite3; c=sqlite3.connect('data/jo.db'); print('integrity', c.execute('PRAGMA integrity_check').fetchone()[0]); print('issues', c.execute('select count(*) from issue').fetchone()[0]); print('passages', c.execute('select count(*) from passage').fetchone()[0]); c.close()"
+```
+
+Attendu :
+
+```
+integrity ok
+issues 1236
+passages 122669
 ```
 
 Contenu de référence : 1 236 numéros (618 FR / 618 AR), 29 458 textes, 84 818 articles,
 122 669 passages, du 2020-01-05 au 2026-11-29.
+
+**Publier une nouvelle base (côté équipe)** — si la collection est reconstruite, ne
+remplacez pas silencieusement l'asset d'une release existante : créez un **nouveau tag**
+(`v1.1-db`) avec le fichier, et mettez dans les notes le lien de téléchargement, la
+taille, le nouveau SHA-256 et la commande `Get-FileHash` de vérification.
 
 ---
 
@@ -254,7 +304,10 @@ Installation complète du frontend : voir `FRONTEND_SETUP.md` du dépôt
 
 | Symptôme | Cause | Solution |
 |---|---|---|
-| `Base introuvable : …/data/jo.db` | étape 5 non faite | copier `data/jo.db` |
+| `Base introuvable : …/data/jo.db` | étape 5 non faite | télécharger `data/jo.db` (5A) |
+| `Get-FileHash` ne donne pas le SHA-256 attendu | téléchargement incomplet, ou base reconstruite | retélécharger ; sinon lire le hash de la release utilisée |
+| Google Drive demande une autorisation | lien non public | partage « Tout le monde disposant du lien » |
+| Drive affiche « impossible d'analyser ce fichier » | fichier > 100 Mo | cliquer « Télécharger quand même » |
 | `database is locked` | base déjà ouverte par un autre processus | fermer l'autre processus, ou copier les 3 fichiers `jo.db*` |
 | `401` / `invalid api key` | clé absente ou fausse | corriger `OPENAI_API_KEY`, ou passer en Ollama |
 | `429` / timeout du fournisseur | quota / réseau | réessayer, ou `LLM_LOCAL` + Ollama |
