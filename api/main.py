@@ -38,8 +38,9 @@ app = FastAPI(title="Algerian Legal Workbench API")
 
 app.add_middleware(
     CORSMiddleware,
-    # Next dev may be opened as localhost or 127.0.0.1; both must be allowed.
+    # Next dev may be opened as localhost, 127.0.0.1 or the LAN IP shown by Next.
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origin_regex=r"^http://[^/]+:3000$",
     allow_methods=["*"],
     allow_headers=["*"],
 )
