@@ -10,17 +10,23 @@ Server:        `python -m uvicorn api.main:app --reload --port 8000`  (from the 
 | route | result |
 |---|---|
 | `GET  /api/health` | **200** — `{issues, passages, fts}` |
+| `GET  /api/stats`  | **200** — collection evidence (totals, FR/AR split, dates, years) |
+| `GET  /api/passage/{passage_id}` | **200** — passage text + article + issue + PDF page |
 | `POST /api/ask`    | **200** — validated entry (question → answer + citations) |
-| `POST /api/check`  | **200** — `{findings}` (document → findings) |
-| `POST /api/draft`  | **501** — `src/draft.py` not present on this branch yet |
-
-> `/api/draft` is wired but currently returns **501** because the `src.draft` module
-> does not exist on this branch. Handle 501 gracefully (disable the action / "bientôt disponible").
+| `POST /api/check`  | **200** — `{findings, conform_clauses, stats}` |
+| `POST /api/check-file` | **200** — `{file_name, findings, conform_clauses, stats}` |
+| `POST /api/draft`  | **200** — `{markdown, refused, citations, passages, stats}` |
 
 ## Types (TypeScript)
 
 ```ts
-type Citation = { text: string; article: string };
+type Citation = {
+  text: string;               // exact excerpt, copied from the passage
+  article: string;            // article label, e.g. "Loi n° 22-20, Art. 218"
+  passage_id: string;         // id of the source passage
+  page: number | null;        // page inside the official JORADP PDF
+  url: string;                // JORADP PDF URL (+ "#page=N"), "" if unknown
+};
 
 type AskResponse = {
   id: string;                 // always "api"
@@ -44,17 +50,58 @@ type Finding = {
   fix: string;
   requirement?: string;       // only for "manquant"
 };
-type CheckResponse = { findings: Finding[] };
+type CheckStats = {
+  chars: number;              // characters read from the document
+  clauses: number;            // clauses actually audited
+  conform: number;            // audited clauses with no contradiction detected
+  findings: number;           // total findings
+  illegal: number;            // type "contraire"
+  missing: number;            // type "manquant"
+  articles: number;           // distinct articles cited
+  passages: number;           // distinct source passages
+  fixes: number;              // findings with a proposed correction
+};
+type CheckResponse = {
+  findings: Finding[];
+  conform_clauses: string[];  // audited clauses with no contradiction detected
+  stats: CheckStats;
+};
+
+type DraftResponse = {
+  markdown: string;           // the drafted document (Markdown); "" when refused
+  refused: boolean;           // true => could not draft from the given passages
+  citations: Citation[];      // sources used in the document
+  passages: string[];         // passage ids the draft relies on
+  stats: { passages: number; citations: number };
+};
+
+type CollectionStats = {
+  issues: number; textes: number; articles: number; passages: number; fts: number;
+  by_lang: { FR: number; AR: number };
+  date_min: string | null; date_max: string | null;
+  years: { year: number; issues: number; fr: number; ar: number }[];
+  source: string;             // "https://www.joradp.dz"
+};
 ```
 
-## 1. Health
+## 1. Health and collection evidence
 
 `GET /api/health` → `200 { "issues": 1236, "passages": 122669, "fts": 122669 }`
+
+`GET /api/stats` → `200 CollectionStats` (1,236 issues, 618 FR / 618 AR,
+2020-01-05 → 2026-11-29, 29,458 texts, 84,818 articles, 122,669 passages).
+Use it for the interface badge and the collection evidence panel.
+
+`GET /api/passage/{passage_id}` → `200 { passage_id, text, article_label,
+citation_text, issue_id, issue_date, lang, page, url }`. This is the PROVE
+endpoint: any passage ID shown by the interface can be resolved to its exact
+Gazette page. Unknown ids return **404**.
 
 ## 2. Ask — question → answer + citations
 
 `POST /api/ask` body: `{ "question": "…", "lang": "FR" }`
-- `lang` optional: `"FR"` | `"AR"`; auto-detected from the question if omitted.
+- `lang` optional: `"FR"` | `"AR"` (case-sensitive); auto-detected from the question if omitted.
+  Any other value is rejected with **422** (not a silent refusal). `question` is 1–4000 chars.
 - → `200 AskResponse`. If `refused:true`, show "pas de réponse dans le corpus".
 - Calls the LLM → **set a 60–90 s timeout**.
 
@@ -72,7 +119,13 @@ const data = await r.json();                          // AskResponse
 `POST /api/check` body: `{ "document": "<full text>" }` → `200 CheckResponse`
 - Render two sections: **Manquant** and **Contraire**. Each item shows `article`,
   `citation` (blockquote), `page`, `fix`, and `[source](url)`; for `manquant`, also `requirement`.
-- Several LLM calls → **set a 120–180 s timeout**.
+- `conform_clauses` lists the audited clauses where no contradiction was found —
+  display it as “no discrepancy detected”, not as a legal validation.
+- `stats` gives the real counters for the agent trace and the evidence-coverage
+  report (nothing is estimated client-side).
+- Several LLM calls. The server enforces a **180 s budget** (partial findings are
+  returned when it is reached), so **set a 120–180 s timeout** client-side. The
+  document is capped at 200 000 chars.
 
 ```js
 const r = await fetch(`${BASE}/api/check`, {
@@ -83,10 +136,48 @@ const r = await fetch(`${BASE}/api/check`, {
 const { findings } = await r.json();
 ```
 
+## 3 bis. Check-file — upload a document
+
+`POST /api/check-file` (multipart) → `200 { file_name, findings }`
+- Fields: `file` (required), `lang` (`"FR"` | `"AR"`, optional — auto-detected), `model_mode` (ignored).
+- Accepted: `.pdf` (PyMuPDF), `.docx` (python-docx), `.txt`, `.md`, `.json`.
+- Limits: 10 MB per file, 200 000 chars of extracted text (truncated), same 180 s budget as `/api/check`.
+- Errors: `413` too large, `415` unsupported format / missing reader, `422` empty or unreadable text.
+- Requires `python-multipart` (`pip install -r requirements.txt`).
+
+```bash
+curl -X POST http://localhost:8000/api/check-file \
+  -F "file=@Contrat.pdf" -F "lang=FR"
+```
+
+```js
+const form = new FormData();
+form.append("file", file, file.name);
+form.append("lang", "FR");
+const { findings } = await (await fetch(`${BASE}/api/check-file`, { method: "POST", body: form })).json();
+```
+
 ## 4. Draft — generated document
 
-`POST /api/draft` body: `{ "type": "…", "objet": "…" }` → `200 { "markdown": "…" }`
-- ⚠ Currently **501**: `{ "detail": "src.draft.draft indisponible sur cette branche" }`.
+`POST /api/draft` body: `{ "type": "…", "objet": "…" }` → `200 DraftResponse`
+- Drafts a document from a short brief; each obligation clause carries its source, and
+  unsourced obligations are flagged in the text with `[À VÉRIFIER …]`.
+- `objet` is the subject/focus; `type` is the document type (passed as the brief).
+- `passages` lists the passage IDs the draft relies on; `stats` gives the
+  retrieval/citation counts (planning and retrieval evidence).
+- Obligations the collection cannot support are written `[À VÉRIFIER]` in the
+  Markdown instead of inventing a source.
+- If the corpus can't support the document: `refused:true`, `markdown:""`.
+- Calls the LLM (plan + write) → **set a 120–180 s timeout**.
+
+```js
+const r = await fetch(`${BASE}/api/draft`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ type, objet }),
+});
+const data = await r.json();   // { markdown, refused, citations }
+```
 
 ## Error codes
 
@@ -95,7 +186,7 @@ const { findings } = await r.json();
 | `400` | malformed JSON body |
 | `422` | missing / invalid field (Pydantic) |
 | `500` | internal error |
-| `501` | draft unavailable (`src.draft` missing) |
+| `501` | draft unavailable — only if `src.draft` is not deployed (normally not the case) |
 
 ## Notes
 

@@ -61,6 +61,18 @@ Sortie : un seul objet JSON {"findings": [...]}, sans texte autour, sans balises
 
 _DF_CACHE = {}
 
+# Marqueur d'article en début de ligne : « Article 1er », « Art. 7 », « ARTICLE 12 »,
+# « المادة 5 », « المادة الأولى ». Le numéro ordinaire est gardé entier : sans le
+# suffixe (er/ère/e/ème/re), « Article 1er » n'était pas reconnu et tout ce qui le
+# précède était pris pour un préambule puis jeté.
+_ART_MARKER = re.compile(
+    r"(?m)^\s*(?:"
+    r"Art(?:icle)?\.?\s*(?:\d+(?:er|ère|e|ème|re)?|premier|première|unique)"
+    r"|المادة\s*(?:\d+|الأولى|الاولى|الأولي|الاولي)"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 def _df(con, tok):
     """Document frequency d'un token dans l'index FTS (proxy de rareté)."""
@@ -79,16 +91,21 @@ def _split_clauses(document):
     """Découpe sur lignes vides et marqueurs « Article N » / « المادة ». Cap 12 / 8000 chars."""
     text = (document or "")[:MAX_CHARS]
     # On ignore le titre / préambule : tout ce qui précède le premier marqueur d'article.
-    m = re.search(r"(?m)^\s*(?:Article\s+\d+|المادة\s+\d+)\b", text)
+    m = _ART_MARKER.search(text)
     if m:
         text = text[m.start():]
     clauses = []
     for block in re.split(r"\n\s*\n", text):
-        for part in re.split(r"(?m)^\s*(?:Article\s+\d+|المادة\s+\d+)\b", block):
+        for part in _ART_MARKER.split(block):
             s = part.strip(" \t\r\n.-—–:;,»«\"'")
             if len(s) >= 3:
                 clauses.append(s)
     return clauses[:MAX_CLAUSES]
+
+
+def split_clauses(document):
+    """Public wrapper: the clauses actually audited (used by the API for coverage)."""
+    return _split_clauses(document)
 
 
 def _rarest_tokens(con, clause, lang, k=RAREST):
@@ -181,12 +198,19 @@ def _validate_finding(f, clause, passages, norms, lang, kind):
 
 
 def _refute(manquant, document, lang):
-    """Jette tout manquant dont l'exigence est déjà présente dans le document (REFUTED)."""
-    doc_norm = norm(document or "", lang)
+    """Jette tout manquant dont l'exigence est déjà présente dans le document (REFUTED).
+
+    Une exigence courte (« agrément », « délai ») apparaît presque toujours
+    quelque part dans le document ; on n'exige donc une correspondance que pour
+    une formulation assez spécifique (≥ 12 caractères, blancs et « (1) » ignorés).
+    """
+    doc_nows = re.sub(r"\s+", "", norm(document or "", lang))
     kept = []
     for f in manquant:
         req = norm(f.get("requirement", ""), lang)
-        if req and req in doc_norm:
+        req = re.sub(r"\(\s*\d+\s*\)", "", req)          # « préavis d'un (1) mois »
+        req_nows = re.sub(r"\s+", "", req)
+        if len(req_nows) >= 12 and req_nows in doc_nows:
             print(f"  REFUTED check : exigence déjà présente dans le document : "
                   f"{f.get('requirement', '')[:60]!r}", file=sys.stderr)
             continue
@@ -195,10 +219,15 @@ def _refute(manquant, document, lang):
 
 
 def _dedupe(findings):
-    """Une entrée par (clause, article), « contraire » prioritaire."""
+    """Une entrée par (clause, article, exigence), « contraire » prioritaire.
+
+    Inclure l'exigence évite de fusionner deux manquants distincts portant sur
+    le même article.
+    """
     best, order = {}, []
     for f in findings:
-        key = (f.get("clause", ""), f.get("article", ""))
+        req = f.get("requirement", "") if f.get("type") == "manquant" else ""
+        key = (f.get("clause", ""), f.get("article", ""), req)
         if key not in best:
             best[key] = f
             order.append(key)

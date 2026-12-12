@@ -2,6 +2,9 @@
 /data/
 .env
 __pycache__/
+*.pyc
 answers_demo.json
+draft_demo.json
 fixtures/
 answers*.json
+.pytest_cache/

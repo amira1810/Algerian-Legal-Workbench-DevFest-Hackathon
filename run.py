@@ -6,9 +6,11 @@
 tasks.json: a list of strings, OR a list of {id, question | brief | document}.
   id = the list index (for strings) or item["id"].
 
-Per question: passages = find(q); res = answer(q, passages). Per brief: draft().
-validate; append. The output file is rewritten after EACH answer, and ids
-already present in it are skipped (resume). One bad question never kills the run.
+Per question: passages = find(q); res = answer(q, passages).
+Per document: load the file (PDF/Word/text, path relative to the task file),
+  then check() -> findings. Per brief: draft(). Each result is validated and
+appended. The output file is rewritten after EACH answer, and ids already
+present in it are skipped (resume). One bad task never kills the run.
 """
 from __future__ import annotations
 
@@ -104,28 +106,56 @@ def find(con, query: str, lang: str | None = None, top_k: int = 8) -> list[dict]
     return passages
 
 
-def _render_check(findings) -> str:
-    """Rendu Markdown lisible d'une liste de findings (Manquant puis Contraire)."""
+def _task_document(raw: str, base_dir: str) -> str:
+    """Texte du document d'une tâche.
+
+    Le jury fournit `document` comme un CHEMIN (`files/d01.pdf`) relatif au
+    fichier de tâches ; on accepte aussi, en repli, du texte déjà en ligne.
+    """
+    if not raw:
+        return ""
+    candidate = raw if os.path.isabs(raw) else os.path.join(base_dir, raw)
+    if os.path.isfile(candidate):
+        from src.document import load_document
+        return load_document(candidate)
+    return raw
+
+
+_CHECK_LABELS = {
+    "FR": {"manquant": "Manquant", "contraire": "Contraire", "page": "page",
+           "requirement": "Exigence", "fix": "Correctif", "source": "source"},
+    "AR": {"manquant": "ناقص", "contraire": "مخالف", "page": "صفحة",
+           "requirement": "المتطلب", "fix": "التصحيح", "source": "المصدر"},
+}
+
+
+def _render_check(findings, lang: str = "FR") -> str:
+    """Rendu Markdown lisible d'une liste de findings (Manquant puis Contraire).
+
+    Les libellés suivent la langue du document : la réponse doit être dans la
+    langue de la tâche (règle du challenge).
+    """
     if not findings:
         return ""
+    labels = _CHECK_LABELS.get(lang, _CHECK_LABELS["FR"])
     lines = []
-    for typ, title in (("manquant", "Manquant"), ("contraire", "Contraire")):
+    for typ in ("manquant", "contraire"):
         group = [f for f in findings if f.get("type") == typ]
         if not group:
             continue
-        lines.append(f"## {title}")
+        lines.append(f"## {labels[typ]}")
         for f in group:
-            lines.append(f"- **{f.get('article', '')}** (page {f.get('page')})")
+            lines.append(f"- **{f.get('article', '')}** ({labels['page']} {f.get('page')})")
             if f.get("requirement"):
-                lines.append(f"  **Exigence :** {f['requirement']}")
+                lines.append(f"  **{labels['requirement']} :** {f['requirement']}")
             if f.get("citation"):
                 lines.append(f"  > {f['citation']}")
             if f.get("explanation"):
                 lines.append(f"  {f['explanation']}")
             if f.get("fix"):
-                lines.append(f"  **Correctif :** {f['fix']}")
+                lines.append(f"  **{labels['fix']} :** {f['fix']}")
             if f.get("url"):
-                lines.append(f"  [source]({f['url']})")
+                lines.append(f"  [{labels['source']}]({f['url']})")
     return "\n".join(lines)
 
 
@@ -138,6 +168,7 @@ def main() -> int:
     if len(sys.argv) < 3:
         sys.exit("usage: python run.py tasks.json answers.json")
     tasks_path, out_path = sys.argv[1], sys.argv[2]
+    tasks_dir = os.path.dirname(os.path.abspath(tasks_path))   # files/ est à côté du task file
 
     tasks = load_tasks(tasks_path)
 
@@ -169,13 +200,15 @@ def main() -> int:
                         or f"{task.get('brief', '')} {task.get('instruction', '')}".strip())
             refused = {"answer": "", "refused": True, "citations": [], "passages": []}
             try:
-                if task.get("type") == "check":
+                if task.get("type") == "check" or "document" in task:
+                    # document fourni : un chemin (files/d01.pdf) ou, en repli, du texte
                     from src.check import check as run_check
-                    document = task.get("document") or task.get("text") or ""
+                    document = _task_document(
+                        task.get("document") or task.get("text") or "", tasks_dir)
                     ent_lang = lang_of(document)
                     findings = run_check(document, ent_lang, con=con,
                                          deadline=t0 + MAX_RUNTIME)
-                    res = {"answer": _render_check(findings),
+                    res = {"answer": _render_check(findings, ent_lang),
                            "refused": len(findings) == 0,
                            "citations": [{"text": f["citation"], "article": f["article"]}
                                          for f in findings],
@@ -190,7 +223,8 @@ def main() -> int:
                                 search=lambda q, lang, top_k=3: find(con, q, lang, top_k))
                 else:
                     ent_lang = lang_of(question)
-                    print(f"[{idx}] id={tid} DOCUMENT : pas encore géré", file=sys.stderr)
+                    print(f"[{idx}] id={tid} tâche sans question/document/brief : refus",
+                          file=sys.stderr)
                     res = refused
                 entry = {"id": tid, "question": question, "lang": ent_lang, **res}
                 dropped, _ = validate_entry(entry, con)

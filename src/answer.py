@@ -90,7 +90,16 @@ def answer(question, passages):
             p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
         if p is None:
             continue                                 # piège 1 : le modèle a résumé
-        citations.append({"text": txt, "article": p["article_label"]})  # libellé réel, pas inventé
+        if any(c["passage_id"] == p["passage_id"] and c["text"] == txt
+               for c in citations):
+            continue                                 # même extrait cité deux fois
+        citations.append({                            # libellé et source réels, pas inventés
+            "text": txt,
+            "article": p["article_label"],
+            "passage_id": p["passage_id"],
+            "page": p.get("page"),
+            "url": p.get("url", ""),
+        })
         if p["passage_id"] not in ids:
             ids.append(p["passage_id"])
 
