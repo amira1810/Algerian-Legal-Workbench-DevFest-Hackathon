@@ -15,6 +15,7 @@ Rules:
 """
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
@@ -51,6 +52,90 @@ def citation_matches(text, passage_norm, lang="AR") -> bool:
     """True si la citation (blancs + guillemets unifiés) est une sous-chaîne de passage.norm."""
     n = norm_nows(text, lang)
     return bool(n) and n in norm_nows(passage_norm, lang)
+
+
+def _strip_map(text, lang="AR"):
+    """norm() sans aucun blanc, + position d'origine de chaque caractère gardé."""
+    out, idx = [], []
+    for i, ch in enumerate(text or ""):
+        for c in norm(norm_quotes(ch), lang):
+            if c.isspace():
+                continue
+            out.append(c)
+            idx.append(i)
+    return "".join(out), idx
+
+
+def _snap_chars(quote, passage, lang, threshold=0.93):
+    """Variante caractère : absorbe ponctuation, retours de ligne et chiffres coupés.
+
+    Le PDF coupe parfois « 31 » en « 3 » / « 1نقطة » ou inverse les parenthèses
+    en RTL ; au niveau des mots ces écarts font échouer l'alignement. On aligne
+    donc les chaînes normalisées sans blancs, puis on rend le texte source exact.
+    """
+    q, _ = _strip_map(quote, lang)
+    p, idx = _strip_map(passage, lang)
+    if len(q) < 15 or len(p) < 15:
+        return None
+
+    sm = difflib.SequenceMatcher(None, q, p, autojunk=False)
+    match = sm.find_longest_match(0, len(q), 0, len(p))
+    if match.size < max(8, int(0.5 * len(q))):
+        return None
+
+    approx_start = max(0, match.b - match.a)
+    best = (0.0, 0, 0)
+    for size in (len(q), len(q) - 1, len(q) + 1, len(q) - 2, len(q) + 2):
+        if size <= 0:
+            continue
+        low = max(0, approx_start - 3)
+        high = min(len(p) - size, approx_start + 3)
+        for start in range(low, high + 1):
+            ratio = difflib.SequenceMatcher(
+                None, q, p[start:start + size], autojunk=False).ratio()
+            if ratio > best[0]:
+                best = (ratio, start, start + size)
+    if best[0] < threshold:
+        return None
+    return passage[idx[best[1]]: idx[best[2] - 1] + 1]
+
+
+def snap_quote(quote, passage, lang="AR", threshold=0.82):
+    """Return the exact passage substring closest to `quote`, or None.
+
+    Models occasionally make a one-character copy error (a missing "d" before
+    an apostrophe, a changed dash or parenthesis). The strict guard would then
+    reject a correct quotation and force a refusal. Token alignment recovers
+    the exact wording from the passage while still refusing real paraphrases:
+    the returned text is always a span of the source, never model text.
+    """
+    q_tokens = [t for t in norm(norm_quotes(quote), lang).split() if t]
+    p_original = (passage or "").split()
+    p_tokens = [norm(norm_quotes(t), lang) for t in p_original]
+    if len(q_tokens) < 4 or len(p_tokens) < 4:
+        return _snap_chars(quote, passage, lang)
+
+    sm = difflib.SequenceMatcher(None, q_tokens, p_tokens, autojunk=False)
+    match = sm.find_longest_match(0, len(q_tokens), 0, len(p_tokens))
+    if match.size < max(3, int(0.4 * len(q_tokens))):
+        return _snap_chars(quote, passage, lang)
+
+    # Align the start of the quote with the longest common block, then score a
+    # few windows of approximately the same length.
+    approx_start = max(0, match.b - match.a)
+    best = (0.0, 0, 0)
+    n = len(q_tokens)
+    for size in (n, max(1, n - 1), n + 1):
+        low = max(0, approx_start - 2)
+        high = min(len(p_tokens) - size, approx_start + 2)
+        for start in range(low, high + 1):
+            window = p_tokens[start:start + size]
+            ratio = difflib.SequenceMatcher(None, q_tokens, window, autojunk=False).ratio()
+            if ratio > best[0]:
+                best = (ratio, start, start + size)
+    if best[0] < threshold:
+        return _snap_chars(quote, passage, lang)
+    return " ".join(p_original[best[1]:best[2]])
 
 
 # Même traitement côté SQL sur passage.norm : suppression des blancs (espace, \t,

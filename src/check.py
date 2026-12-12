@@ -20,7 +20,7 @@ import time
 
 import src.llm as llm
 from scraping.parse import norm
-from src.validate import connect_ro, citation_matches, lang_of
+from src.validate import connect_ro, citation_matches, lang_of, snap_quote
 
 MAX_CLAUSES = 12
 MAX_CHARS = 8000
@@ -172,7 +172,13 @@ def _validate_finding(f, clause, passages, norms, lang, kind):
     fix = str(f.get("fix") or "").strip()
     requirement = str(f.get("requirement") or "").strip()
     for p in passages:
-        if citation_matches(cit, norms.get(p["passage_id"], ""), lang):
+        cand = cit
+        exact = citation_matches(cand, norms.get(p["passage_id"], ""), lang)
+        if not exact:                       # petite faute de copie : on réaligne
+            cand = snap_quote(cand, p["text"], lang) or cand
+            exact = citation_matches(cand, norms.get(p["passage_id"], ""), lang)
+        if exact:
+            cit = cand
             if not fix:
                 print(f"  DROP check : finding {kind} sans 'fix' : {cit[:60]!r}", file=sys.stderr)
                 return None

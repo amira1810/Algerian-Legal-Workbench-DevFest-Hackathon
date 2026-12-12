@@ -46,9 +46,28 @@ def load_json(path: str, what: str):
 
 
 def citation_ok(con, expected: str, citations: list, lang: str) -> bool:
-    """Une citation au moins se retrouve mot pour mot dans un passage du bon article."""
+    """Une citation au moins désigne le bon article.
+
+    Deux formats sont acceptés :
+      - format du sujet : {"text": "Loi n° 23-19", "article": "Art. 45"}
+        (type/numéro du texte + article, comparés au libellé de l'article attendu) ;
+      - ancien format : {"text": "<citation exacte>", ...} (sous-chaîne du passage).
+    """
+    row = con.execute(
+        "SELECT citation_text, article_label FROM v_passage WHERE article_id = ? LIMIT 1",
+        (expected,)).fetchone()
+    exp_text = norm(row[0], lang) if row else ""
+    exp_art = norm(row[1], lang) if row else ""
+
     for c in citations or []:
-        txt = c.get("text") if isinstance(c, dict) else None
+        if not isinstance(c, dict):
+            continue
+        txt = c.get("text") or ""
+        art = c.get("article") or ""
+        # format du sujet : le couple (type/numéro, article) doit correspondre
+        if exp_text and exp_art and norm(txt, lang) == exp_text and norm(art, lang) == exp_art:
+            return True
+        # ancien format / preuve : citation exacte dans un passage du bon article
         n = norm(txt, lang) if txt else ""
         if n and con.execute(
                 "SELECT 1 FROM passage WHERE article_id = ? AND instr(norm, ?) > 0 LIMIT 1",

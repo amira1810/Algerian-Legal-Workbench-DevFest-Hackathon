@@ -24,7 +24,7 @@ import sys
 from scraping.parse import norm
 from src.llm import chat
 from src.search import search as default_search
-from src.validate import DEFAULT_DB, norm_nows, norm_quotes
+from src.validate import DEFAULT_DB, norm_nows, norm_quotes, snap_quote
 
 SYSTEM = """Tu es un juriste algérien. Tu rédiges un brouillon de document juridique
 à partir des PASSAGES fournis.
@@ -170,6 +170,12 @@ def draft(doc_type: str, objet: str = "", search=None) -> dict:
         if p is None:
             nws = norm_nows(txt, lang)
             p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
+        if p is None:                            # petite faute de copie : on réaligne
+            for cand in passages:
+                snapped = snap_quote(txt, cand["text"], lang)
+                if snapped:
+                    p, txt = cand, snapped
+                    break
         if p is None:
             continue
         if any(c2["passage_id"] == p["passage_id"] and c2["text"] == txt

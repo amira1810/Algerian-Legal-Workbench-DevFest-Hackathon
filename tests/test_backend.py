@@ -18,7 +18,7 @@ if _ROOT not in sys.path:
 from run import _render_check                                  # noqa: E402
 from src.check import _ART_MARKER, _dedupe, _refute, _split_clauses  # noqa: E402
 from src.search import build_match, search                     # noqa: E402
-from src.validate import DEFAULT_DB                            # noqa: E402
+from src.validate import DEFAULT_DB, snap_quote                # noqa: E402
 
 
 def _db_present() -> bool:
@@ -141,6 +141,30 @@ class SearchAnnexeTest(unittest.TestCase):
         self.assertTrue(any(p["kind"] == "annexe" for p in found))
 
 
+class AuditBudgetTest(unittest.TestCase):
+    """Le CHECK est borné : l'API doit dire ce qui a été réellement audité."""
+
+    def test_truncation_is_reported_and_conform_is_bounded(self):
+        try:
+            from api import main as api_main
+        except Exception as e:                      # pragma: no cover
+            self.skipTest(str(e))
+        document = "\n\n".join(f"Article {i} : clause {i} du contrat."
+                               for i in range(1, 21))
+        original = api_main.check
+        api_main.check = lambda *a, **k: []          # pas d'appel LLM
+        try:
+            res = api_main._audit(document, "FR", None)
+        finally:
+            api_main.check = original
+        stats = res["stats"]
+        self.assertTrue(stats["truncated"])
+        self.assertEqual(stats["analyzed_clauses"], api_main.MAX_CLAUSES)
+        self.assertEqual(stats["conform"], api_main.MAX_CLAUSES)
+        self.assertLessEqual(stats["analyzed_clauses"], stats["clauses"])
+        self.assertEqual(stats["analyzed_chars"], len(document))
+
+
 @unittest.skipUnless(_db_present(), "data/jo.db absent")
 class ApiLangTest(unittest.TestCase):
     def setUp(self):
@@ -158,6 +182,35 @@ class ApiLangTest(unittest.TestCase):
     def test_empty_question_is_422(self):
         r = self.client.post("/api/ask", json={"question": ""})
         self.assertEqual(r.status_code, 422)
+
+
+class SnapQuoteTest(unittest.TestCase):
+    PASSAGE = ("Le chef de service vise les autorisations d'engagement "
+               "et les certificats de disponibilité.")
+
+    def test_recovers_missing_letter_before_apostrophe(self):
+        # Cas réel q01 : le modèle a copié « Les autorisations ’engagement ».
+        got = snap_quote("Les autorisations ’engagement et les certificats",
+                         self.PASSAGE, "FR")
+        self.assertEqual(got, "les autorisations d'engagement et les certificats")
+
+    def test_recovers_arabic_without_diacritics(self):
+        passage = ("المادة 3 : يمنح العامل حقاً\n"
+                   " في العطلة السنوية المدفوعة الأجر.")
+        got = snap_quote("يمنح العامل حقا في العطلة السنوية المدفوعة الاجر",
+                         passage, "AR")
+        self.assertIsNotNone(got)
+        self.assertIn("العطلة السنوية المدفوعة", got)
+        self.assertIn("حقاً", got)              # rendu exact de la source
+
+    def test_rejects_paraphrase(self):
+        self.assertIsNone(snap_quote(
+            "Le salarié a droit à un congé annuel payé de trente jours ouvrables",
+            self.PASSAGE, "FR"))
+
+    def test_rejects_short_quote(self):
+        # Un fragment absent du passage ne doit pas être « réaligné ».
+        self.assertIsNone(snap_quote("la durée légale du travail", self.PASSAGE, "FR"))
 
 
 if __name__ == "__main__":

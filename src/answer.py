@@ -15,7 +15,7 @@ import argparse, json, os, re, sqlite3, sys
 
 from scraping.parse import norm
 from src.llm import chat
-from src.validate import norm_nows, norm_quotes
+from src.validate import norm_nows, norm_quotes, snap_quote
 
 SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PASSAGES fournis.
 1. Si la reponse n est pas dans les passages : "refused": true et "citations": [].
@@ -25,6 +25,7 @@ SYSTEM = """Tu es un assistant juridique. Tu reponds UNIQUEMENT a partir des PAS
 5. Une a trois phrases maximum.
 6. Si les passages ne repondent pas a la question, ne dis pas "les textes ne precisent pas" : mets "refused": true.
 7. Pas de renvois du type [1] ou [3] dans "answer". Pour une question en arabe, aucune phrase en francais dans "answer".
+8. Une citation est UN SEUL extrait CONTIGU : ne fusionne pas des elements non adjacents (elements numerotes, paragraphes intercalaires) ; si l extrait est long, cite une seule phrase exacte.
 Sortie : un seul objet JSON, sans texte autour, sans balises Markdown, de la forme :
 {"answer": "...", "refused": false, "citations": [{"text": "copie exacte", "article": "libelle de l article"}], "passages": ["passage_id"]}"""
 
@@ -88,6 +89,12 @@ def answer(question, passages):
         if p is None:                                # repli : blancs + guillemets unifiés
             nws = norm_nows(txt, lang)
             p = next((p for p in passages if nws and nws in norm_nows(p["text"], lang)), None)
+        if p is None:                                # petite faute de copie : on réaligne
+            for cand in passages:
+                snapped = snap_quote(txt, cand["text"], lang)
+                if snapped:
+                    p, txt = cand, snapped
+                    break
         if p is None:
             continue                                 # piège 1 : le modèle a résumé
         if any(c["passage_id"] == p["passage_id"] and c["text"] == txt

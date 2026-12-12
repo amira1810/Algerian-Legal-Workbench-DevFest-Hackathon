@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 import src.llm as llm
 from run import find                       # find() est dans run.py (pas src/search.py)
 from src.answer import answer
-from src.check import check, split_clauses
+from src.check import MAX_CHARS, MAX_CLAUSES, check, split_clauses
 from src.document import load_document     # PyMuPDF / python-docx, même pipeline que l'ingestion
 from src.validate import lang_of, validate_entry
 
@@ -173,13 +173,20 @@ def _audit(document: str, lang: str, con: sqlite3.Connection) -> dict:
     findings = check(document, lang, con=con, deadline=time.time() + 180)
     flagged = {f.get("clause", "").strip() for f in findings
                if f.get("type") == "contraire"}
-    conform = [c for c in clauses if c.strip() not in flagged]
+    # Seules les clauses réellement auditées peuvent être dites conformes.
+    analyzed = clauses[:MAX_CLAUSES]
+    conform = [c for c in analyzed if c.strip() not in flagged]
+    # split_clauses() s'arrête déjà au budget : 12 clauses ou 8 000 caractères.
+    truncated = len(document or "") > MAX_CHARS or len(clauses) >= MAX_CLAUSES
     return {
         "findings": findings,
         "conform_clauses": conform,
         "stats": {
             "chars": len(document or ""),
             "clauses": len(clauses),
+            "analyzed_chars": min(len(document or ""), MAX_CHARS),
+            "analyzed_clauses": len(analyzed),
+            "truncated": truncated,
             "conform": len(conform),
             "findings": len(findings),
             "illegal": sum(1 for f in findings if f.get("type") == "contraire"),

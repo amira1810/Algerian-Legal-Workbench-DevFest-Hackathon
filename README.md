@@ -3,6 +3,9 @@
 Legal Q&A over the Algerian Journal Officiel (SQLite + FTS5 BM25), with exact
 citations (text + article) and page-level proof. French and Arabic.
 
+> Step-by-step setup (Python, `.env`, database, API, tests, troubleshooting):
+> **[BACKEND_SETUP.md](BACKEND_SETUP.md)**.
+
 ## Run command
 
 ```bash
